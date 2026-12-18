@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إنجليزي كل يوم</title>
+<meta name="description" content="جلسة إنجليزي ٣٠ دقيقة كل يوم: جرامر واستماع وقراءة وشادوينج وشات تمرين، بمستوى A1 وشرح عربي.">
+<meta name="theme-color" content="#251f21">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="إنجليزي">
+<style>
+:root {
+    --ink: #251f21;
+    --ink2: #585254;
+    --ink3: #8b8587;
+    --line: #eae9ea;
+    --page: #f4efec;
+    --card: #fdfcfb;
+    --raised: #f6f2ef;
+    --teal: #73a89a;
+    --tealwash: rgba(115, 168, 154, 0.1);
+    --red: #ed313e;
+    --redwash: rgba(237, 49, 62, 0.1);
+    --ochre: #d8b76a;
+    --ochrewash: rgba(216, 183, 106, 0.16);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; }
+body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    -webkit-text-size-adjust: 100%;
+}
+#app { max-width: 640px; margin: 0 auto; padding: 20px 16px 40px; }
+.card { background: var(--card); border-radius: 20px; padding: 22px 18px 26px; }
+h1 { font-size: 26px; line-height: 1.3; margin: 0 0 4px; font-weight: 700; }
+h2 { font-size: 19px; margin: 30px 0 10px; font-weight: 700; }
+h3 { font-size: 15px; margin: 24px 0 10px; font-weight: 700; }
+p { margin: 0 0 12px; }
+.fact { color: var(--teal); font-weight: 600; font-size: 14px; margin: 0 0 10px; }
+.intro { color: var(--ink2); font-size: 14px; margin: 0 0 6px; }
+.body { font-size: 14.5px; margin: 0 0 12px; }
+.small { font-size: 12.5px; color: var(--ink2); margin: 8px 0 0; }
+.rule { font-size: 15px; color: var(--ink2); margin: 0 0 14px; }
+.en { font-weight: 500; }
+bdi { font-weight: 500; }
+
+.facts { margin: 0 0 4px; }
+.facts > div { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.facts dt { color: var(--ink2); font-size: 13.5px; flex: none; }
+.facts dd { margin: 0; text-align: left; font-size: 14px; font-weight: 600; min-width: 0; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 20px; border-radius: 10px; border: 1px solid transparent; font-family: inherit; font-size: 15.5px; font-weight: 700; cursor: pointer; }
+.btn-primary { background: var(--ink); color: #fdfcfb; }
+.btn-secondary { background: transparent; border-color: var(--ink3); color: var(--ink); }
+.btn-wide { width: 100%; margin-top: 18px; }
+.linkish { background: none; border: 0; padding: 10px 0; min-height: 44px; color: var(--ink2); font-family: inherit; font-size: 13.5px; text-decoration: underline; cursor: pointer; }
+
+.play { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--ink3); background: #fff; color: var(--ink); font-family: inherit; font-size: 12.5px; cursor: pointer; flex: none; }
+.play.is-playing { border-color: var(--teal); color: var(--teal); }
+.playrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+
+.bar { height: 6px; border-radius: 999px; background: rgba(37, 31, 33, 0.08); overflow: hidden; margin: 8px 0 18px; }
+.bar span { display: block; height: 100%; background: var(--ink); }
+
+.tbl { width: 100%; border-collapse: collapse; margin: 4px 0 16px; font-size: 14px; }
+.tbl th { text-align: start; font-size: 12px; color: var(--ink2); padding: 8px 4px; border-bottom: 1px solid var(--line); }
+.tbl td { padding: 9px 4px; border-bottom: 1px solid var(--line); }
+
+.examples { list-style: none; margin: 0; padding: 0; }
+.examples li { padding: 4px 0; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.examples .en { font-size: 15px; }
+.ar { font-size: 13px; color: var(--ink2); margin: 2px 0 10px; }
+
+.tip { background: var(--raised); border-radius: 10px; padding: 12px 14px; margin: 16px 0; font-size: 13.5px; }
+.tip strong { display: block; font-size: 12.5px; margin-bottom: 4px; }
+.tip p { margin: 0; }
+.note { background: var(--raised); border-radius: 10px; padding: 10px 12px; font-size: 13px; margin: 12px 0; }
+
+.q { margin: 0 0 20px; }
+.qhead { display: flex; gap: 10px; align-items: flex-start; }
+.qnum { flex: none; width: 22px; height: 22px; border-radius: 999px; background: var(--raised); display: grid; place-items: center; font-size: 11.5px; font-weight: 700; }
+.qtext { font-size: 15px; line-height: 1.6; }
+.qar { font-size: 13px; color: var(--ink2); margin: 6px 0 10px; }
+.choices { display: grid; gap: 8px; }
+.choice { display: block; width: 100%; text-align: center; min-height: 48px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-family: inherit; font-size: 15px; cursor: pointer; }
+.choice .en { font-weight: 400; }
+.choice.is-good { border-color: var(--teal); background: var(--tealwash); }
+.choice.is-ok { border-color: var(--ochre); background: var(--ochrewash); }
+.choice.is-bad { border-color: var(--red); background: var(--redwash); }
+.choice.is-dim { opacity: 0.45; }
+.fb { margin: 10px 0 0; padding: 12px 14px; border-radius: 10px; font-size: 13.5px; background: var(--raised); }
+.fb strong { display: block; font-size: 13px; margin-bottom: 2px; }
+.fb p { margin: 0; }
+.fb.is-good { background: var(--tealwash); }
+.fb.is-good strong { color: var(--teal); }
+.fb.is-ok { background: var(--ochrewash); }
+.fb.is-bad { background: var(--redwash); }
+.fb.is-bad strong { color: var(--red); }
+.fix { margin-top: 6px; }
+.score { font-size: 12.5px; color: var(--ink2); margin: 16px 0 0; }
+
+.lines { margin: 4px 0 10px; }
+.line { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.who { font-size: 12px; font-weight: 700; color: var(--ink2); }
+.hidden { color: var(--ink3); letter-spacing: 3px; margin: 8px 0 0; }
+
+.textline { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.chip { display: inline-flex; align-items: baseline; gap: 6px; background: var(--raised); border-radius: 999px; padding: 6px 12px; font-size: 13px; }
+.chip em { font-style: normal; color: var(--ink2); font-size: 12px; }
+
+.shadow { margin: 4px 0 10px; }
+.sitem { display: flex; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.sitem.is-done { opacity: 0.55; }
+.snum { flex: none; width: 22px; height: 22px; border-radius: 999px; background: var(--raised); display: grid; place-items: center; font-size: 11.5px; font-weight: 700; }
+.sbody { flex: 1; min-width: 0; }
+.tick { height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--ink3); background: #fff; color: var(--ink2); font-family: inherit; font-size: 12.5px; cursor: pointer; flex: none; }
+.tick.is-on { border-color: var(--teal); color: var(--teal); background: var(--tealwash); }
+
+.bubble { background: var(--raised); border-radius: 14px; padding: 12px 14px; margin: 0 0 14px; }
+.bubble .play { margin-top: 8px; }
+.type { display: flex; gap: 8px; margin: 10px 0; }
+.type input { flex: 1; min-width: 0; height: 46px; border-radius: 10px; border: 1px solid var(--ink3); padding: 0 12px; font-family: inherit; font-size: 15px; color: var(--ink); background: #fff; }
+.type button { flex: none; }
+
+.sessions { display: grid; gap: 8px; }
+.sess { display: flex; align-items: center; gap: 12px; width: 100%; text-align: start; padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: #fff; font-family: inherit; cursor: pointer; }
+.sess.is-done { border-color: var(--teal); background: var(--tealwash); }
+.sess .n { flex: none; width: 26px; height: 26px; border-radius: 999px; background: var(--raised); display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+.sess .body2 { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.sess .t { font-size: 14px; font-weight: 700; }
+.sess .m { font-size: 12px; color: var(--ink2); }
+.sess .state { flex: none; font-size: 11.5px; color: var(--ink2); }
+
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--ink2); }
+.steps ol { margin: 4px 0 0; padding-inline-start: 20px; }
+.steps li { padding: 6px 0; font-size: 14px; }
+footer { margin-top: 26px; font-size: 12px; color: var(--ink2); text-align: center; }
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="application/json" id="content">[{"n":1,"title":"I am, you are","titleAr":"فعل يكون: am / is / are","focusAr":"تعرّف بنفسك وتسأل عن الناس","grammar":{"rule":"to be = am / is / are","ruleAr":"فعل «يكون» في المضارع","explain":["في الإنجليزي كل جملة فيها اسم أو صفة لازم يكون فيها فعل. لو مفيش فعل حركة، بنحط to be.","I معاها am، و he و she و it معاهم is، و you و we و they معاهم are.","في الكلام السريع بنلزقهم: I am تبقى I'm، و she is تبقى she's، و they are تبقى they're.","النفي بنحط not بعد الفعل: I am not تبقى I'm not، و he is not تبقى he isn't.","السؤال بنقدّم الفعل: Are you ready? و Is she a nurse?"],"table":{"head":["الضمير","الفعل","الاختصار"],"rows":[["I","am","I'm"],["he / she / it","is","he's"],["you / we / they","are","you're"]]},"examples":[{"en":"I am a student.","ar":"أنا طالب."},{"en":"She is from Egypt.","ar":"هي من مصر."},{"en":"They are at home.","ar":"هما في البيت."},{"en":"I'm not tired.","ar":"أنا مش تعبان."},{"en":"Are you ready?","ar":"إنت جاهز؟"}],"tip":"الغلطة الشهيرة: نسيان الفعل. She a nurse غلط، والصح She is a nurse.","drills":[{"prompt":"___ a nurse.","ar":"هي ممرضة.","choices":[{"text":"She is","verdict":"good","note":"she معاها is دايماً."},{"text":"She are","verdict":"bad","note":"are بتيجي مع you / we / they بس."},{"text":"She am","verdict":"bad","note":"am بتيجي مع I بس."}]},{"prompt":"We ___ from Tanta.","ar":"إحنا من طنطا.","choices":[{"text":"are","verdict":"good","note":"we معاها are."},{"text":"is","verdict":"bad","note":"is بتيجي مع he / she / it."},{"text":"am","verdict":"bad","note":"am بتيجي مع I بس."}]},{"prompt":"___ you a doctor?","ar":"إنت دكتور؟","choices":[{"text":"Are","verdict":"good","note":"في السؤال بنقدّم are على you."},{"text":"Is","verdict":"bad","note":"you بتاخد are، مش is."},{"text":"Am","verdict":"bad","note":"am للـ I بس."}]},{"prompt":"He ___ not here today.","ar":"هو مش هنا النهاردة.","choices":[{"text":"is","verdict":"good","note":"he is not = he isn't."},{"text":"are","verdict":"bad","note":"are مع الجمع، و he مفرد."},{"text":"am","verdict":"bad","note":"am للـ I بس."}]},{"prompt":"I ___ twenty years old.","ar":"عندي عشرين سنة.","choices":[{"text":"am","verdict":"good","note":"السن في الإنجليزي بفعل be، مش «have»."},{"text":"is","verdict":"bad","note":"is مش مع I."},{"text":"have","verdict":"bad","note":"إحنا مش بنقول I have twenty years."}]},{"prompt":"My brother and I ___ at the hospital now.","ar":"أنا وأخويا في المستشفى دلوقتي.","choices":[{"text":"are","verdict":"good","note":"اتنين = we، فبتاخد are."},{"text":"is","verdict":"bad","note":"is للمفرد بس."},{"text":"am","verdict":"bad","note":"am للـ I لوحده."}]}]},"listening":{"titleAr":"أول يوم في المستشفى","lines":[{"who":"Omar","en":"Hello. My name is Omar. I am a teacher.","ar":"أهلاً. اسمي عمر. أنا مدرس."},{"who":"Sara","en":"Hi Omar. I am Sara. I am a nurse.","ar":"أهلاً يا عمر. أنا سارة. أنا ممرضة."},{"who":"Omar","en":"Are you from Cairo?","ar":"إنتِ من القاهرة؟"},{"who":"Sara","en":"No, I am from Tanta. It is a nice city.","ar":"لا، أنا من طنطا. هي مدينة حلوة."},{"who":"Omar","en":"Yes, it is. My wife is from Tanta too.","ar":"أيوه، فعلاً. مراتي كمان من طنطا."},{"who":"Sara","en":"Is she here today?","ar":"هي هنا النهاردة؟"},{"who":"Omar","en":"No, she isn't. She is at home with the children.","ar":"لا، مش هنا. هي في البيت مع الولاد."}],"questions":[{"q":"What is Omar's job?","ar":"شغل عمر إيه؟","choices":[{"text":"A teacher","verdict":"good","note":"قال: I am a teacher."},{"text":"A nurse","verdict":"bad","note":"الممرضة هي سارة."},{"text":"A doctor","verdict":"bad","note":"محدش قال دكتور."}]},{"q":"Where is Sara from?","ar":"سارة منين؟","choices":[{"text":"Tanta","verdict":"good","note":"قالت: I am from Tanta."},{"text":"Cairo","verdict":"bad","note":"القاهرة هي اللي سأل عنها، وهي قالت لا."},{"text":"Alexandria","verdict":"bad","note":"الإسكندرية متذكرتش خالص."}]},{"q":"Where is Omar's wife today?","ar":"مرات عمر فين النهاردة؟","choices":[{"text":"At home","verdict":"good","note":"قال: She is at home with the children."},{"text":"At the hospital","verdict":"bad","note":"سأل هي هنا، والرد كان لا."},{"text":"In Tanta","verdict":"bad","note":"هي من طنطا، بس مش هناك دلوقتي."}]}]},"reading":{"titleAr":"عيلة نور","lines":["My name is Nour. I am twenty years old.","I am from Tanta, but I live in Cairo now.","My father is a farmer and my mother is a teacher.","I have one brother. He is ten years old.","We are a small family, and we are happy."],"linesAr":["اسمي نور. عندي عشرين سنة.","أنا من طنطا، بس ساكنة في القاهرة دلوقتي.","أبويا فلاح وأمي مدرسة.","عندي أخ واحد. عنده عشر سنين.","إحنا عيلة صغيرة، وإحنا مبسوطين."],"glossary":[{"word":"farmer","ar":"فلاح"},{"word":"small","ar":"صغير"},{"word":"live","ar":"أعيش / أسكن"},{"word":"happy","ar":"مبسوط"},{"word":"now","ar":"دلوقتي"}],"questions":[{"q":"How old is Nour?","ar":"نور عندها كام سنة؟","choices":[{"text":"Twenty","verdict":"good","note":"I am twenty years old."},{"text":"Ten","verdict":"bad","note":"عشرة ده سن أخوها."},{"text":"Twelve","verdict":"bad","note":"الرقم ده مش في النص."}]},{"q":"Where does she live now?","ar":"هي ساكنة فين دلوقتي؟","choices":[{"text":"In Cairo","verdict":"good","note":"I live in Cairo now."},{"text":"In Tanta","verdict":"bad","note":"طنطا هي بلدها الأصلية بس."},{"text":"In Alexandria","verdict":"bad","note":"الإسكندرية متذكرتش."}]},{"q":"What is her mother's job?","ar":"أمها شغلها إيه؟","choices":[{"text":"A teacher","verdict":"good","note":"my mother is a teacher."},{"text":"A farmer","verdict":"bad","note":"الفلاح هو أبوها."},{"text":"A nurse","verdict":"bad","note":"مفيش ممرضة في النص."}]}]},"shadowing":{"sentences":[{"en":"I am a student.","ar":"أنا طالب."},{"en":"She is from Egypt.","ar":"هي من مصر."},{"en":"Are you ready?","ar":"إنت جاهز؟"},{"en":"They are not at home.","ar":"هما مش في البيت."},{"en":"My name is Ahmed, and I am from Tanta.","ar":"اسمي أحمد، وأنا من طنطا."}]},"chat":{"sceneAr":"موقف: أول يوم ليك في مكان جديد، وواحد بيسألك عن نفسك.","sceneEn":"First day, meeting someone new","turns":[{"agent":"Hi! I am Karim. What is your name?","agentAr":"أهلاً! أنا كريم. اسمك إيه؟","options":[{"text":"My name is Ahmed.","verdict":"good","note":"أبسط وأوضح رد."},{"text":"I am Ahmed.","verdict":"ok","note":"صح برضه، ومستخدم كتير."},{"text":"Me Ahmed.","verdict":"bad","note":"ناقص فعل. لازم My name is أو I am."}],"accepts":["my name is ahmed","i am ahmed","i'm ahmed","ahmed"],"model":"My name is Ahmed.","modelAr":"اسمي أحمد."},{"agent":"Nice to meet you. Where are you from?","agentAr":"تشرفت بمعرفتك. إنت منين؟","options":[{"text":"I am from Tanta.","verdict":"good","note":"from + البلد أو المدينة."},{"text":"I from Tanta.","verdict":"bad","note":"ناقص am."},{"text":"I am live in Tanta.","verdict":"bad","note":"am و live مينفعش مع بعض."}],"accepts":["i am from tanta","i'm from tanta","from tanta"],"model":"I am from Tanta.","modelAr":"أنا من طنطا."},{"agent":"What do you do?","agentAr":"بتشتغل إيه؟","options":[{"text":"I am a radiology student.","verdict":"good","note":"I am + الوظيفة."},{"text":"I work in radiology.","verdict":"ok","note":"صح، بس السؤال عن الشغل فده رد مقبول."},{"text":"I am radiology.","verdict":"bad","note":"لازم a قبل الوظيفة."}],"accepts":["i am a radiology student","i work in radiology","i am a student"],"model":"I am a radiology student.","modelAr":"أنا طالب أشعة."},{"agent":"Are you from Cairo?","agentAr":"إنت من القاهرة؟","options":[{"text":"No, I am not. I am from Tanta.","verdict":"good","note":"نفي كامل + التصحيح."},{"text":"No, I not.","verdict":"bad","note":"لازم No, I am not."},{"text":"No, I am from Tanta.","verdict":"ok","note":"مقبول، بس الأفضل تقول I am not الأول."}],"accepts":["no i am not","no i am not i am from tanta","no","no i am from tanta"],"model":"No, I am not. I am from Tanta.","modelAr":"لا، أنا مش من القاهرة. أنا من طنطا."}]}},{"n":2,"title":"I work, she works","titleAr":"المضارع البسيط","focusAr":"روتينك اليومي","grammar":{"rule":"Present simple: I work / he works","ruleAr":"المضارع البسيط","explain":["بنستخدمه للحاجات اللي بتعملها كل يوم أو كل أسبوع، مش دلوقتي بالظبط.","مع I و you و we و they الفعل بيفضل زي ما هو، زي I work.","مع he و she و it بنزود s: he works، she goes، it rains.","النفي: don't مع I و you و we و they، و doesn't مع he و she و it، والفعل يرجع من غير s، زي He doesn't work.","السؤال: Do you work? أو Does she work? والفعل من غير s كمان."],"table":{"head":["الضمير","مثبت","نفي"],"rows":[["I / you / we / they","work","don't work"],["he / she / it","works","doesn't work"]]},"examples":[{"en":"I work eight hours a day.","ar":"بشتغل تمن ساعات في اليوم."},{"en":"She studies English every evening.","ar":"هي بتدرس إنجليزي كل مسا."},{"en":"He doesn't work on Friday.","ar":"هو مش بيشتغل يوم الجمعة."},{"en":"Do you live in Tanta?","ar":"إنت ساكن في طنطا؟"},{"en":"We go to the hospital at nine.","ar":"بنروح المستشفى الساعة تسعة."}],"tip":"الـ s بتاعة he / she / it بتتشال في السؤال والنفي: Does she work? مش Does she works?","drills":[{"prompt":"She ___ English every day.","ar":"هي بتدرس إنجليزي كل يوم.","choices":[{"text":"studies","verdict":"good","note":"she + الفعل + s، و study بتتحول studies."},{"text":"study","verdict":"bad","note":"she لازم تاخد s."},{"text":"is study","verdict":"bad","note":"مش بنحط is قبل الفعل العادي."}]},{"prompt":"He ___ work on Friday.","ar":"هو مش بيشتغل يوم الجمعة.","choices":[{"text":"doesn't","verdict":"good","note":"he → doesn't، والفعل يرجع من غير s."},{"text":"don't","verdict":"bad","note":"don't مع I / you / we / they."},{"text":"isn't","verdict":"bad","note":"isn't للنفي بفعل be، مش للشغل."}]},{"prompt":"___ you live in Tanta?","ar":"إنت ساكن في طنطا؟","choices":[{"text":"Do","verdict":"good","note":"you بتاخد Do."},{"text":"Does","verdict":"bad","note":"Does لـ he / she / it بس."},{"text":"Are","verdict":"bad","note":"Are للسؤال بفعل be."}]},{"prompt":"My brother ___ to work by bus.","ar":"أخويا بيروح الشغل بالأتوبيس.","choices":[{"text":"goes","verdict":"good","note":"go بتاخد es مع he / she / it."},{"text":"go","verdict":"bad","note":"ناقص es."},{"text":"going","verdict":"bad","note":"going لوحده مش فعل كامل."}]},{"prompt":"We ___ at nine every morning.","ar":"بنصحى الساعة تسعة كل صباح.","choices":[{"text":"wake up","verdict":"good","note":"we من غير s."},{"text":"wakes up","verdict":"bad","note":"wakes مع he / she / it بس."},{"text":"is wake up","verdict":"bad","note":"مفيش is هنا."}]},{"prompt":"Does she ___ Arabic?","ar":"هي بتتكلم عربي؟","choices":[{"text":"speak","verdict":"good","note":"بعد Does الفعل من غير s."},{"text":"speaks","verdict":"bad","note":"الـ s اتحركت للـ Does، فالفعل يرجع."},{"text":"speaking","verdict":"bad","note":"مش بنستخدم ing هنا."}]}]},"listening":{"titleAr":"يوم أحمد","lines":[{"who":"Mona","en":"Ahmed, what time do you get up?","ar":"أحمد، بتصحى الساعة كام؟"},{"who":"Ahmed","en":"I get up at six. Then I go to the hospital at eight.","ar":"بصحى الساعة ستة. بعدين بروح المستشفى الساعة تمانية."},{"who":"Mona","en":"Do you work every day?","ar":"بتشتغل كل يوم؟"},{"who":"Ahmed","en":"No, I don't. I work Sunday, Tuesday and Thursday.","ar":"لا. بشتغل الأحد والثلاثاء والخميس."},{"who":"Mona","en":"And in the evening?","ar":"وفي المسا؟"},{"who":"Ahmed","en":"I study English for thirty minutes, then I sleep at eleven.","ar":"بدرس إنجليزي تلتين ساعة، وبعدين أنام الساعة حداشر."},{"who":"Mona","en":"That is a long day!","ar":"ده يوم طويل!"}],"questions":[{"q":"What time does Ahmed get up?","ar":"أحمد بيصحى الساعة كام؟","choices":[{"text":"At six","verdict":"good","note":"I get up at six."},{"text":"At eight","verdict":"bad","note":"تمانينة ده ميعاد المستشفى."},{"text":"At eleven","verdict":"bad","note":"حداشر ده ميعاد النوم."}]},{"q":"How many days does he work?","ar":"بيشتغل كام يوم؟","choices":[{"text":"Three days","verdict":"good","note":"الأحد والثلاثاء والخميس = ٣."},{"text":"Every day","verdict":"bad","note":"قال No, I don't."},{"text":"Five days","verdict":"bad","note":"مش خمسة."}]},{"q":"What does he do in the evening?","ar":"بيعمل إيه في المسا؟","choices":[{"text":"He studies English","verdict":"good","note":"I study English for thirty minutes."},{"text":"He goes to the hospital","verdict":"bad","note":"المستشفى في الصبح."},{"text":"He works in a shop","verdict":"bad","note":"مفيش كلام عن محل."}]}]},"reading":{"titleAr":"شغل مها","lines":["Maha works in a pharmacy in Tanta.","She starts work at eight in the morning.","She helps people and sells medicine.","She doesn't work on Friday, so she visits her family.","In the evening she reads a book or watches a film."],"linesAr":["مها بتشتغل في صيدلية في طنطا.","بتبدأ الشغل الساعة تمانية الصبح.","بتساعد الناس وتبيع دوا.","مبتشتغلش يوم الجمعة، فبتزور عيلتها.","في المسا بتقرا كتاب أو تتفرج على فيلم."],"glossary":[{"word":"pharmacy","ar":"صيدلية"},{"word":"medicine","ar":"دوا"},{"word":"helps","ar":"يساعد"},{"word":"visits","ar":"يزور"},{"word":"family","ar":"عيلة"}],"questions":[{"q":"Where does Maha work?","ar":"مها بتشتغل فين؟","choices":[{"text":"In a pharmacy","verdict":"good","note":"Maha works in a pharmacy."},{"text":"In a hospital","verdict":"bad","note":"المستشفى مش مذكور."},{"text":"In a school","verdict":"bad","note":"مدرسة مش مذكورة."}]},{"q":"What does she do on Friday?","ar":"بتعمل إيه يوم الجمعة؟","choices":[{"text":"She visits her family","verdict":"good","note":"She doesn't work on Friday, so she visits her family."},{"text":"She works all day","verdict":"bad","note":"قال إنها مش بتشتغل الجمعة."},{"text":"She goes to Cairo","verdict":"bad","note":"القاهرة مش مذكورة."}]},{"q":"What does she do in the evening?","ar":"بتعمل إيه في المسا؟","choices":[{"text":"She reads or watches a film","verdict":"good","note":"she reads a book or watches a film."},{"text":"She sells medicine","verdict":"bad","note":"ده في الشغل الصبح."},{"text":"She studies English","verdict":"bad","note":"مش في النص."}]}]},"shadowing":{"sentences":[{"en":"I work eight hours a day.","ar":"بشتغل تمن ساعات في اليوم."},{"en":"She studies English every evening.","ar":"هي بتدرس إنجليزي كل مسا."},{"en":"He doesn't work on Friday.","ar":"هو مش بيشتغل يوم الجمعة."},{"en":"Do you live in Tanta?","ar":"إنت ساكن في طنطا؟"},{"en":"I get up at six and go to work at eight.","ar":"بصحى ستة وبروح الشغل تمانية."}]},"chat":{"sceneAr":"موقف: بتتعرف على حد جديد وبتتكلم عن يومك.","sceneEn":"Talking about your day","turns":[{"agent":"What do you do every day?","agentAr":"بتعمل إيه كل يوم؟","options":[{"text":"I go to the hospital in the morning.","verdict":"good","note":"present simple للروتين."},{"text":"I am go to the hospital.","verdict":"bad","note":"am + go مينفعش."},{"text":"I going to the hospital.","verdict":"bad","note":"going لوحدها ناقصة."}],"accepts":["i go to the hospital in the morning","i go to the hospital","i work every day"],"model":"I go to the hospital in the morning.","modelAr":"بروح المستشفى الصبح."},{"agent":"Do you work on Friday?","agentAr":"بتشتغل يوم الجمعة؟","options":[{"text":"No, I don't.","verdict":"good","note":"نفي قصير صح مع you."},{"text":"No, I not work.","verdict":"bad","note":"لازم don't."},{"text":"No, I doesn't.","verdict":"bad","note":"doesn't لـ he / she / it."}],"accepts":["no i do not","no i don't","no"],"model":"No, I don't.","modelAr":"لا، مش بشتغل."},{"agent":"What time do you sleep?","agentAr":"بتنام الساعة كام؟","options":[{"text":"I sleep at eleven.","verdict":"good","note":"at + الساعة."},{"text":"I sleep in eleven.","verdict":"bad","note":"in للساعة غلط."},{"text":"I sleeping at eleven.","verdict":"bad","note":"sleeping لوحدها ناقصة."}],"accepts":["i sleep at eleven","i sleep at 11","at eleven"],"model":"I sleep at eleven.","modelAr":"بنام الساعة حداشر."},{"agent":"Do you study English every day?","agentAr":"بتدرس إنجليزي كل يوم؟","options":[{"text":"Yes, I do. Thirty minutes every evening.","verdict":"good","note":"Yes, I do + تفصيلة."},{"text":"Yes, I study.","verdict":"ok","note":"صح، بس الرد القصير الطبيعي Yes, I do."},{"text":"Yes, I am.","verdict":"bad","note":"السؤال بـ Do، فالرد بـ do."}],"accepts":["yes i do","yes i do thirty minutes every evening","yes i study every day"],"model":"Yes, I do. Thirty minutes every evening.","modelAr":"أيوه. تلتين ساعة كل مسا."}]}},{"n":3,"title":"A pen, the pen","titleAr":"a / an / the والجمع","focusAr":"الشراء والعد","grammar":{"rule":"a / an / the, and plurals","ruleAr":"أدوات النكرة والتعريف والجمع","explain":["a قبل أي اسم مفرد بنتكلم عنه أول مرة، زي a pen و a book.","an قبل الأصوات المتحركة a و e و i و o و u، زي an apple و an hour لأن الـ h مش بتتنطق.","the لما الحاجة معروفة أو اتكلمنا عنها قبل كده: I have a pen. The pen is blue.","الجمع: بنزود s أو es. box تبقى boxes، و city تبقى cities، و man تبقى men.","مع الجمع بنقدر نقول some أو أرقام، زي two pens و some water."],"table":{"head":["مفرد","جمع"],"rows":[["a pen","pens"],["a box","boxes"],["a city","cities"],["a man","men"],["a child","children"]]},"examples":[{"en":"I need a pen.","ar":"محتاج قلم."},{"en":"She eats an apple every day.","ar":"هي بتاكل تفاحة كل يوم."},{"en":"The shop is closed.","ar":"المحل مقفول."},{"en":"I want two kilos of tomatoes.","ar":"عايز كيلوين طماطم."},{"en":"There are some children in the street.","ar":"في أطفال في الشارع."}],"tip":"a قبل الساكن، و an قبل المتحرك. وبنقول a university لأن الصوت «يو»، مش «أ».","drills":[{"prompt":"I need ___ pen.","ar":"محتاج قلم.","choices":[{"text":"a","verdict":"good","note":"pen بتبدأ بصوت ساكن، فبناخد a."},{"text":"an","verdict":"bad","note":"an قبل الأصوات المتحركة بس."},{"text":"the","verdict":"bad","note":"the لو القلم معروف، وهنا أول مرة."}]},{"prompt":"She eats ___ apple every morning.","ar":"بتاكل تفاحة كل صباح.","choices":[{"text":"an","verdict":"good","note":"apple بتبدأ بصوت متحرك."},{"text":"a","verdict":"bad","note":"a قبل الساكن."},{"text":"some","verdict":"bad","note":"some مع الجمع أو اللي ميتعدش."}]},{"prompt":"There are three ___ in the shop.","ar":"في تلات رجالة في المحل.","choices":[{"text":"men","verdict":"good","note":"جمع man هو men."},{"text":"mans","verdict":"bad","note":"mans غلط خالص."},{"text":"man","verdict":"bad","note":"بعد three لازم جمع."}]},{"prompt":"I have a phone. ___ phone is new.","ar":"عندي موبايل. الموبايل جديد.","choices":[{"text":"The","verdict":"good","note":"اتكلمنا عنه قبل كده، فبقى معروف."},{"text":"A","verdict":"bad","note":"a أول مرة بس."},{"text":"An","verdict":"bad","note":"an متحرك بس."}]},{"prompt":"How much ___ these tomatoes?","ar":"الطماطم دي بكام؟","choices":[{"text":"are","verdict":"good","note":"tomatoes جمع، فبناخد are."},{"text":"is","verdict":"bad","note":"is للمفرد."},{"text":"am","verdict":"bad","note":"am للـ I بس."}]},{"prompt":"I want ___ water, please.","ar":"عايز مية، لو سمحت.","choices":[{"text":"some","verdict":"good","note":"water ميتعدش، فبنقول some water."},{"text":"a","verdict":"bad","note":"a مع المفرد المعدود."},{"text":"an","verdict":"bad","note":"an مع المفرد المتحرك."}]}]},"listening":{"titleAr":"في السوق","lines":[{"who":"Seller","en":"Good morning. What do you want?","ar":"صباح الخير. عايز إيه؟"},{"who":"Ahmed","en":"I want two kilos of tomatoes, please.","ar":"عايز كيلوين طماطم، لو سمحت."},{"who":"Seller","en":"Here you are. Anything else?","ar":"اتفضل. حاجة تانية؟"},{"who":"Ahmed","en":"Yes, a kilo of onions and some bread.","ar":"أيوه، كيلو بصل وشوية عيش."},{"who":"Seller","en":"The bread is on the table.","ar":"العيش على الترابيزة."},{"who":"Ahmed","en":"How much is that?","ar":"ده بكام؟"},{"who":"Seller","en":"That is sixty pounds.","ar":"ده ستين جنيه."}],"questions":[{"q":"What does Ahmed buy?","ar":"أحمد بيشتري إيه؟","choices":[{"text":"Tomatoes, onions and bread","verdict":"good","note":"ده اللي طلبه بالظبط."},{"text":"Only tomatoes","verdict":"bad","note":"طلب حاجات تانية كمان."},{"text":"Apples and bread","verdict":"bad","note":"مفيش تفاح في الحوار."}]},{"q":"Where is the bread?","ar":"العيش فين؟","choices":[{"text":"On the table","verdict":"good","note":"The bread is on the table."},{"text":"In the bag","verdict":"bad","note":"الشوال مش مذكور."},{"text":"Under the box","verdict":"bad","note":"مش مذكور."}]},{"q":"How much does he pay?","ar":"بيدفع كام؟","choices":[{"text":"Sixty pounds","verdict":"good","note":"That is sixty pounds."},{"text":"Sixteen pounds","verdict":"bad","note":"ستاشر مش ستين."},{"text":"Two kilos","verdict":"bad","note":"الكيلوين وزن، مش سعر."}]}]},"reading":{"titleAr":"محل صغير","lines":["My uncle has a small shop in our village.","He sells bread, milk and eggs.","The shop opens at seven in the morning and closes at nine.","Many people buy from him because the prices are good.","On Friday the shop is closed, and he rests with his children."],"linesAr":["عمي عنده محل صغير في قريتنا.","بيبيع عيش ولبن وبيض.","المحل بيفتح الساعة سبعة الصبح وبيقفل الساعة تسعة.","ناس كتير بتشتري منه لأن الأسعار حلوة.","يوم الجمعة المحل مقفول، وهو بيرتاح مع ولاده."],"glossary":[{"word":"sells","ar":"يبيع"},{"word":"opens","ar":"يفتح"},{"word":"closes","ar":"يقفل"},{"word":"prices","ar":"أسعار"},{"word":"rests","ar":"يرتاح"}],"questions":[{"q":"What does the shop sell?","ar":"المحل بيبيع إيه؟","choices":[{"text":"Bread, milk and eggs","verdict":"good","note":"He sells bread, milk and eggs."},{"text":"Tomatoes and onions","verdict":"bad","note":"ده في حوار السوق مش هنا."},{"text":"Medicine","verdict":"bad","note":"الدوا في الصيدلية."}]},{"q":"When does the shop close?","ar":"المحل بيقفل الساعة كام؟","choices":[{"text":"At nine","verdict":"good","note":"closes at nine."},{"text":"At seven","verdict":"bad","note":"سبعة ده ميعاد الفتح."},{"text":"At six","verdict":"bad","note":"ستة مش مذكور."}]},{"q":"Why do people buy from him?","ar":"الناس بتشتري منه ليه؟","choices":[{"text":"The prices are good","verdict":"good","note":"because the prices are good."},{"text":"The shop is new","verdict":"bad","note":"مش مذكور."},{"text":"It is near the hospital","verdict":"bad","note":"مش مذكور."}]}]},"shadowing":{"sentences":[{"en":"I need a pen.","ar":"محتاج قلم."},{"en":"She eats an apple every day.","ar":"بتاكل تفاحة كل يوم."},{"en":"How much are these tomatoes?","ar":"الطماطم دي بكام؟"},{"en":"The shop is closed on Friday.","ar":"المحل مقفول يوم الجمعة."},{"en":"I want two kilos of tomatoes, please.","ar":"عايز كيلوين طماطم، لو سمحت."}]},"chat":{"sceneAr":"موقف: في محل بسيط بتشتري حاجات.","sceneEn":"At a small shop","turns":[{"agent":"Hello! What do you want?","agentAr":"أهلاً! عايز إيه؟","options":[{"text":"I want a kilo of rice, please.","verdict":"good","note":"a kilo of + الحاجة."},{"text":"I want rice kilo.","verdict":"bad","note":"الترتيب غلط."},{"text":"I wanting rice.","verdict":"bad","note":"want مش بنحطها ing."}],"accepts":["i want a kilo of rice","i want a kilo of rice please","i want rice"],"model":"I want a kilo of rice, please.","modelAr":"عايز كيلو رز، لو سمحت."},{"agent":"Anything else?","agentAr":"حاجة تانية؟","options":[{"text":"Yes, some eggs, please.","verdict":"good","note":"some مع اللي بنعدّه بالواحدة."},{"text":"Yes, an eggs.","verdict":"bad","note":"eggs جمع، فمينفعش an."},{"text":"No, thanks. That is all.","verdict":"ok","note":"رد طبيعي لو خلصت."}],"accepts":["yes some eggs","yes some eggs please","no thanks that is all","no thanks"],"model":"Yes, some eggs, please.","modelAr":"أيوه، شوية بيض، لو سمحت."},{"agent":"How much do you want?","agentAr":"عايز كام؟","options":[{"text":"Six eggs, please.","verdict":"good","note":"رقم + جمع."},{"text":"Six egg, please.","verdict":"bad","note":"بعد الرقم لازم جمع."},{"text":"Six of eggs.","verdict":"bad","note":"of مش مستخدمة كده."}],"accepts":["six eggs","six eggs please","i want six eggs"],"model":"Six eggs, please.","modelAr":"ست بيضات، لو سمحت."},{"agent":"That is forty pounds. Anything else?","agentAr":"ده أربعين جنيه. حاجة تانية؟","options":[{"text":"No, thank you. Here you are.","verdict":"good","note":"أدب + تسليم الفلوس."},{"text":"No, I am finished.","verdict":"ok","note":"مفهوم، بس الأفضل تقول No, thank you."},{"text":"Give me.","verdict":"bad","note":"وحش جداً من غير please."}],"accepts":["no thank you","no thank you here you are","no thanks"],"model":"No, thank you. Here you are.","modelAr":"لا، شكراً. اتفضل."}]}},{"n":4,"title":"There is a bed","titleAr":"There is / There are","focusAr":"وصف المكان","grammar":{"rule":"There is / There are + in, on, under","ruleAr":"فيه / فيهم، وحروف المكان","explain":["there is مع المفرد: There is a bed in my room.","there are مع الجمع: There are two windows.","النفي: There isn't و There aren't.","السؤال: Is there a bank near here? أو Are there any shops?","حروف المكان: in جوه، on على، under تحت، next to جنب، in front of قدام، behind ورا."],"table":{"head":["المعنى","المثال"],"rows":[["فيه (مفرد)","There is a table."],["فيه (جمع)","There are three chairs."],["مفيش","There isn't a lift."],["في سؤال","Is there a bank near here?"]]},"examples":[{"en":"There is a small kitchen in my flat.","ar":"في مطبخ صغير في شقتي."},{"en":"There are two beds in the room.","ar":"في سريرين في الأوضة."},{"en":"The book is on the table.","ar":"الكتاب على الترابيزة."},{"en":"The cat is under the chair.","ar":"القطة تحت الكرسي."},{"en":"Is there a hospital near here?","ar":"في مستشفى قريب من هنا؟"}],"tip":"there is مش معناها «هناك». معناها «فيه موجود».","drills":[{"prompt":"___ a bank near the hospital.","ar":"في بنك قريب من المستشفى.","choices":[{"text":"There is","verdict":"good","note":"a bank مفرد، فـ There is."},{"text":"There are","verdict":"bad","note":"are مع الجمع."},{"text":"It is","verdict":"bad","note":"It is للشيء المعروف، مش للإعلان عن وجود حاجة."}]},{"prompt":"___ three chairs in the kitchen.","ar":"في تلات كراسي في المطبخ.","choices":[{"text":"There are","verdict":"good","note":"three chairs جمع."},{"text":"There is","verdict":"bad","note":"is للمفرد."},{"text":"They is","verdict":"bad","note":"They is غلط في أي حالة."}]},{"prompt":"The keys are ___ the table.","ar":"المفاتيح على الترابيزة.","choices":[{"text":"on","verdict":"good","note":"على السطح = on."},{"text":"in","verdict":"bad","note":"in جوه."},{"text":"under","verdict":"bad","note":"under تحت."}]},{"prompt":"___ there a pharmacy near here?","ar":"في صيدلية قريبة من هنا؟","choices":[{"text":"Is","verdict":"good","note":"a pharmacy مفرد."},{"text":"Are","verdict":"bad","note":"are مع الجمع."},{"text":"Do","verdict":"bad","note":"Do للسؤال عن فعل، مش عن وجود."}]},{"prompt":"There ___ any milk in the fridge.","ar":"مفيش لبن في التلاجة.","choices":[{"text":"isn't","verdict":"good","note":"milk ميتعدش = مفرد."},{"text":"aren't","verdict":"bad","note":"aren't مع الجمع."},{"text":"don't","verdict":"bad","note":"don't مع الأفعال."}]},{"prompt":"The cat is ___ the chair, so I cannot see it.","ar":"القطة تحت الكرسي، فمش شايفها.","choices":[{"text":"under","verdict":"good","note":"تحت = under."},{"text":"on","verdict":"bad","note":"on يعني شايفها فوق."},{"text":"next to","verdict":"bad","note":"جنب يعني شايفها."}]}]},"listening":{"titleAr":"بتدور على شقة","lines":[{"who":"Ahmed","en":"Hello. Is there a flat near the station?","ar":"أهلاً. في شقة قريبة من المحطة؟"},{"who":"Owner","en":"Yes, there is. It is small but clean.","ar":"أيوه، فيه. صغيرة بس نضيفة."},{"who":"Ahmed","en":"How many rooms are there?","ar":"فيها كام أوضة؟"},{"who":"Owner","en":"There are two rooms, a kitchen and a bathroom.","ar":"في أوضتين ومطبخ وحمام."},{"who":"Ahmed","en":"Is there a lift?","ar":"في أسانسير؟"},{"who":"Owner","en":"No, there isn't. It is on the second floor.","ar":"لا، مفيش. هي في الدور التاني."},{"who":"Ahmed","en":"OK. Can I see it today?","ar":"تمام. أقدر أشوفها النهاردة؟"}],"questions":[{"q":"How many rooms are there?","ar":"فيها كام أوضة؟","choices":[{"text":"Two","verdict":"good","note":"There are two rooms."},{"text":"Three","verdict":"bad","note":"التلاتة كانت أوض + مطبخ + حمام."},{"text":"One","verdict":"bad","note":"مش واحدة."}]},{"q":"Is there a lift?","ar":"في أسانسير؟","choices":[{"text":"No, there isn't","verdict":"good","note":"No, there isn't."},{"text":"Yes, there is","verdict":"bad","note":"قال مفيش."},{"text":"There are two","verdict":"bad","note":"مفيش أسانسير خالص."}]},{"q":"Which floor is the flat on?","ar":"الشقة في أي دور؟","choices":[{"text":"The second floor","verdict":"good","note":"It is on the second floor."},{"text":"The first floor","verdict":"bad","note":"مش الأول."},{"text":"The ground floor","verdict":"bad","note":"مش الأرضي."}]}]},"reading":{"titleAr":"أوضتي","lines":["My room is small but I like it.","There is a bed next to the window, and there is a desk in front of the bed.","On the desk there are three books and a small lamp.","There isn't a television in my room, but there is a radio.","My clothes are in a box under the bed."],"linesAr":["أوضتي صغيرة بس أنا بحبها.","في سرير جنب الشباك، وفي مكتب قدام السرير.","على المكتب في تلات كتب ولمبة صغيرة.","مفيش تليفزيون في أوضتي، بس في راديو.","هدومي في شنطة تحت السرير."],"glossary":[{"word":"next to","ar":"جنب"},{"word":"in front of","ar":"قدام"},{"word":"desk","ar":"مكتب"},{"word":"lamp","ar":"لمبة / أباجورة"},{"word":"clothes","ar":"هدوم"}],"questions":[{"q":"Where is the bed?","ar":"السرير فين؟","choices":[{"text":"Next to the window","verdict":"good","note":"a bed next to the window."},{"text":"In front of the desk","verdict":"bad","note":"المكتب هو اللي قدام السرير."},{"text":"Under the window","verdict":"bad","note":"مش تحت الشباك."}]},{"q":"What is on the desk?","ar":"على المكتب إيه؟","choices":[{"text":"Three books and a lamp","verdict":"good","note":"three books and a small lamp."},{"text":"A television","verdict":"bad","note":"قال مفيش تليفزيون."},{"text":"Clothes","verdict":"bad","note":"الهدوم تحت السرير."}]},{"q":"Where are the clothes?","ar":"الهدوم فين؟","choices":[{"text":"In a box under the bed","verdict":"good","note":"in a box under the bed."},{"text":"On the bed","verdict":"bad","note":"مش على السرير."},{"text":"In the desk","verdict":"bad","note":"مش في المكتب."}]}]},"shadowing":{"sentences":[{"en":"There is a bank near the hospital.","ar":"في بنك قريب من المستشفى."},{"en":"There are two beds in the room.","ar":"في سريرين في الأوضة."},{"en":"The keys are on the table.","ar":"المفاتيح على الترابيزة."},{"en":"Is there a pharmacy near here?","ar":"في صيدلية قريبة من هنا؟"},{"en":"My clothes are in a box under the bed.","ar":"هدومي في شنطة تحت السرير."}]},"chat":{"sceneAr":"موقف: بتسأل عن مكان في الشارع.","sceneEn":"Asking for a place","turns":[{"agent":"Hello. Can I help you?","agentAr":"أهلاً. أقدر أساعدك؟","options":[{"text":"Yes, please. Is there a pharmacy near here?","verdict":"good","note":"سؤال مؤدب وكامل."},{"text":"Where pharmacy?","verdict":"bad","note":"ناقصة كتير: Where is the pharmacy?"},{"text":"Yes, I want pharmacy.","verdict":"ok","note":"مفهوم، بس Is there a pharmacy? أفضل."}],"accepts":["is there a pharmacy near here","yes please is there a pharmacy near here","where is the pharmacy"],"model":"Yes, please. Is there a pharmacy near here?","modelAr":"أيوه، لو سمحت. في صيدلية قريبة من هنا؟"},{"agent":"Yes, there is one on this street.","agentAr":"أيوه، فيه واحدة في الشارع ده.","options":[{"text":"Where exactly?","verdict":"good","note":"سؤال قصير ومباشر."},{"text":"Where it is?","verdict":"bad","note":"الترتيب غلط: Where is it?"},{"text":"Give me address.","verdict":"bad","note":"وحش من غير please، والصح: Can you give me the address?"}],"accepts":["where exactly","where is it","can you give me the address"],"model":"Where exactly?","modelAr":"فين بالظبط؟"},{"agent":"Go straight and turn left after the mosque. It is next to the bank.","agentAr":"امشي على طول ولف شمال بعد الجامع. هي جنب البنك.","options":[{"text":"Thank you very much.","verdict":"good","note":"شكر واجب."},{"text":"Thanks you.","verdict":"bad","note":"الصح Thank you أو Thanks."},{"text":"OK.","verdict":"ok","note":"مقبول، بس الشكر أحسن."}],"accepts":["thank you very much","thank you","thanks","ok"],"model":"Thank you very much.","modelAr":"شكراً جزيلاً."},{"agent":"You are welcome. Have a nice day!","agentAr":"العفو. يوم سعيد!","options":[{"text":"You too.","verdict":"good","note":"الرد الطبيعي على Have a nice day."},{"text":"Same to you, thanks.","verdict":"good","note":"صح برضه."},{"text":"Yes.","verdict":"bad","note":"مش رد على الدعوة."}],"accepts":["you too","same to you thanks","same to you"],"model":"You too.","modelAr":"وإنت كمان."}]}},{"n":5,"title":"I am working now","titleAr":"المضارع المستمر","focusAr":"اللي بيحصل دلوقتي","grammar":{"rule":"Present continuous: am / is / are + verb-ing","ruleAr":"المضارع المستمر","explain":["بنستخدمه للحاجة اللي بتحصل دلوقتي، في نفس اللحظة: I am working now.","التكوين: am أو is أو are، وبعدهم الفعل و ing.","كلمات بتدل عليه: now، right now، at the moment، today.","النفي: I am not working، و He isn't working.","السؤال: Are you working? و What are you doing?","فرق مهم: I work every day ده روتين، لكن I am working now ده دلوقتي."],"table":{"head":["الضمير","التكوين","مثال"],"rows":[["I","am + ing","I am studying"],["he / she / it","is + ing","She is cooking"],["you / we / they","are + ing","They are playing"]]},"examples":[{"en":"I am studying English now.","ar":"بدرس إنجليزي دلوقتي."},{"en":"She is cooking dinner.","ar":"هي بتطبخ العشا."},{"en":"They are not working today.","ar":"هما مش شغالين النهاردة."},{"en":"What are you doing?","ar":"بتعمل إيه؟"},{"en":"He isn't sleeping. He is reading.","ar":"هو مش نايم. هو بيقرا."}],"tip":"الأفعال اللي زي like و want و know مش بتاخد ing عادةً: I want، مش I am wanting.","drills":[{"prompt":"Be quiet! The baby ___.","ar":"اسكت! البيبي نايم.","choices":[{"text":"is sleeping","verdict":"good","note":"دلوقتي، فمضارع مستمر."},{"text":"sleeps","verdict":"bad","note":"sleeps للروتين."},{"text":"sleep","verdict":"bad","note":"ناقصة is و ing."}]},{"prompt":"I ___ my homework right now.","ar":"بعمل واجبي دلوقتي.","choices":[{"text":"am doing","verdict":"good","note":"I + am + ing."},{"text":"do","verdict":"bad","note":"do للعادة، وright now بتدل على المستمر."},{"text":"is doing","verdict":"bad","note":"is مش مع I."}]},{"prompt":"___ they playing football?","ar":"هما بيلعبوا كورة؟","choices":[{"text":"Are","verdict":"good","note":"they + are."},{"text":"Is","verdict":"bad","note":"is للمفرد."},{"text":"Do","verdict":"bad","note":"Do مع الفعل العادي مش مع ing."}]},{"prompt":"She ___ work today. She is at home.","ar":"هي مش شغالة النهاردة. هي في البيت.","choices":[{"text":"isn't","verdict":"good","note":"نفي المستمر: isn't + ing."},{"text":"doesn't","verdict":"bad","note":"doesn't مع الفعل العادي، مش مع شغالة دلوقتي."},{"text":"aren't","verdict":"bad","note":"aren't مع الجمع."}]},{"prompt":"What ___ you doing now?","ar":"بتعمل إيه دلوقتي؟","choices":[{"text":"are","verdict":"good","note":"you + are + ing."},{"text":"is","verdict":"bad","note":"is مش مع you."},{"text":"do","verdict":"bad","note":"do مش مع ing."}]},{"prompt":"My brother ___ for a job at the moment.","ar":"أخويا بيدور على شغل في الوقت الحالي.","choices":[{"text":"is looking","verdict":"good","note":"at the moment = مستمر."},{"text":"looks","verdict":"bad","note":"looks للعادة."},{"text":"look","verdict":"bad","note":"ناقصة is."}]}]},"listening":{"titleAr":"مكالمة في نص اليوم","lines":[{"who":"Mona","en":"Hello? Where are you?","ar":"ألو؟ إنت فين؟"},{"who":"Ahmed","en":"I am at the hospital. I am waiting for the doctor.","ar":"أنا في المستشفى. بستنى الدكتور."},{"who":"Mona","en":"Are you working now?","ar":"إنت شغال دلوقتي؟"},{"who":"Ahmed","en":"No, I'm not. It's my break.","ar":"لا. ده وقت الراحة بتاعي."},{"who":"Mona","en":"What is the doctor doing?","ar":"الدكتور بيعمل إيه؟"},{"who":"Ahmed","en":"He is talking to a patient. I think he is busy.","ar":"هو بيتكلم مع مريض. أظن إنه مشغول."},{"who":"Mona","en":"OK. I am cooking now, so come home at seven.","ar":"تمام. أنا بطبخ دلوقتي، فتعالى البيت الساعة سبعة."}],"questions":[{"q":"Where is Ahmed?","ar":"أحمد فين؟","choices":[{"text":"At the hospital","verdict":"good","note":"I am at the hospital."},{"text":"At home","verdict":"bad","note":"هو راجع البيت سبعة."},{"text":"In the market","verdict":"bad","note":"السوق مش مذكور."}]},{"q":"What is Ahmed doing?","ar":"أحمد بيعمل إيه؟","choices":[{"text":"He is waiting for the doctor","verdict":"good","note":"I am waiting for the doctor."},{"text":"He is working","verdict":"bad","note":"قال no، ده وقت الراحة."},{"text":"He is cooking","verdict":"bad","note":"الطبخ ده منى."}]},{"q":"What is Mona doing?","ar":"منى بتعمل إيه؟","choices":[{"text":"She is cooking","verdict":"good","note":"I am cooking now."},{"text":"She is working at the hospital","verdict":"bad","note":"هي مش في المستشفى."},{"text":"She is waiting for a patient","verdict":"bad","note":"دي حاجة الدكتور."}]}]},"reading":{"titleAr":"شارعنا دلوقتي","lines":["It is five in the afternoon, and our street is busy.","Some children are playing football in front of the mosque.","A woman is selling vegetables from a small cart.","My father is sitting on a chair and drinking tea.","My mother is not at home now. She is visiting my grandmother."],"linesAr":["الساعة خمسة العصر، وشارعنا مليان.","شوية ولاد بيلعبوا كورة قدام الجامع.","ست بتشتغل بتبيع خضار من عربية صغيرة.","أبويا قاعد على كرسي بيشرب شاي.","أمي مش في البيت دلوقتي. هي بتزور تيتتي."],"glossary":[{"word":"busy","ar":"مشغول / مليان حركة"},{"word":"cart","ar":"عربية يد"},{"word":"vegetables","ar":"خضار"},{"word":"sitting","ar":"قاعد"},{"word":"grandmother","ar":"تيتة / جدة"}],"questions":[{"q":"What are the children doing?","ar":"الولاد بيعملوا إيه؟","choices":[{"text":"Playing football","verdict":"good","note":"are playing football."},{"text":"Drinking tea","verdict":"bad","note":"الشاي ده أبوها."},{"text":"Selling vegetables","verdict":"bad","note":"الخضار دي الست."}]},{"q":"Where is the mother?","ar":"الأم فين؟","choices":[{"text":"At her mother's house","verdict":"good","note":"She is visiting my grandmother."},{"text":"At home","verdict":"bad","note":"قال إنها مش في البيت."},{"text":"In the street","verdict":"bad","note":"مش مذكورة في الشارع."}]},{"q":"What is the father doing?","ar":"الأب بيعمل إيه؟","choices":[{"text":"Sitting and drinking tea","verdict":"good","note":"sitting on a chair and drinking tea."},{"text":"Playing football","verdict":"bad","note":"دي الولاد."},{"text":"Selling vegetables","verdict":"bad","note":"دي الست."}]}]},"shadowing":{"sentences":[{"en":"I am studying English now.","ar":"بدرس إنجليزي دلوقتي."},{"en":"She is cooking dinner.","ar":"هي بتطبخ العشا."},{"en":"They are not working today.","ar":"هما مش شغالين النهاردة."},{"en":"What are you doing?","ar":"بتعمل إيه؟"},{"en":"I am waiting for the doctor.","ar":"بستنى الدكتور."}]},"chat":{"sceneAr":"موقف: مكالمة، وحد بيسألك إنت بتعمل إيه دلوقتي.","sceneEn":"On the phone, right now","turns":[{"agent":"Hi! What are you doing?","agentAr":"أهلاً! بتعمل إيه؟","options":[{"text":"I am watching a film.","verdict":"good","note":"am + ing للسؤال عن دلوقتي."},{"text":"I watch a film.","verdict":"bad","note":"ده روتين، والسؤال عن دلوقتي."},{"text":"I watching a film.","verdict":"bad","note":"ناقص am."}],"accepts":["i am watching a film","i am studying","i am at home"],"model":"I am watching a film.","modelAr":"بتفرج على فيلم."},{"agent":"Are you busy?","agentAr":"إنت مشغول؟","options":[{"text":"No, I'm not. I have time.","verdict":"good","note":"نفي كامل + سبب."},{"text":"No, I not busy.","verdict":"bad","note":"لازم am not."},{"text":"Yes, I'm not.","verdict":"bad","note":"yes مع نفي = تناقض."}],"accepts":["no i am not","no i'm not","no i am not i have time"],"model":"No, I'm not. I have time.","modelAr":"لا، مش مشغول. عندي وقت."},{"agent":"What is your sister doing?","agentAr":"أختك بتعمل إيه؟","options":[{"text":"She is studying for her exam.","verdict":"good","note":"she + is + ing."},{"text":"She study for her exam.","verdict":"bad","note":"ناقص is و ing."},{"text":"She is study.","verdict":"bad","note":"is + الفعل من غير ing غلط."}],"accepts":["she is studying for her exam","she is studying","she is sleeping"],"model":"She is studying for her exam.","modelAr":"هي بتدرس لامتحانها."},{"agent":"OK, I am calling you later. Bye!","agentAr":"تمام، هكلمك بعدين. باي!","options":[{"text":"OK, see you later.","verdict":"good","note":"رد طبيعي على مكالمة."},{"text":"OK, see you later, bye.","verdict":"good","note":"صح برضه."},{"text":"I am see you.","verdict":"bad","note":"see مش بتاخد ing هنا."}],"accepts":["ok see you later","ok see you later bye","see you","bye"],"model":"OK, see you later.","modelAr":"تمام، أشوفك بعدين."}]}},{"n":6,"title":"I can swim","titleAr":"can / can't","focusAr":"القدرة والطلب","grammar":{"rule":"can / cannot (can't)","ruleAr":"أقدر / مش أقدر","explain":["can معناها «يقدر». وبعدها الفعل من غير to ومن غير s: I can swim.","النفي: cannot أو can't.","السؤال: Can you help me? والرد: Yes, I can أو No, I can't.","بنستخدمها كمان للطلب المؤدب: Can I sit here? و Can you open the window?","الضمير مابيفرقش: I can و he can و they can، كله بنفس الشكل."],"table":{"head":["الجملة","المعنى"],"rows":[["I can swim.","أعرف أعوم."],["I can't swim.","مش بعرف أعوم."],["Can you help me?","تقدر تساعدني؟"],["Can I come in?","أقدر أدخل؟"]]},"examples":[{"en":"I can speak a little English.","ar":"أعرف أتكلم إنجليزي شوية."},{"en":"He can't drive a car.","ar":"هو مش بيعرف يسوق عربية."},{"en":"Can you help me, please?","ar":"تقدر تساعدني، لو سمحت؟"},{"en":"Can I ask a question?","ar":"أقدر أسأل سؤال؟"},{"en":"We can meet at six.","ar":"نقدر نتقابل الساعة ستة."}],"tip":"بعد can الفعل دايمًا من غير to: I can swim، مش I can to swim.","drills":[{"prompt":"I ___ swim, but I can't drive.","ar":"أعرف أعوم، بس مش بعرف أسوق.","choices":[{"text":"can","verdict":"good","note":"can + الفعل من غير to."},{"text":"can to","verdict":"bad","note":"مفيش to بعد can."},{"text":"am","verdict":"bad","note":"am مش معناها يقدر."}]},{"prompt":"She ___ speak French.","ar":"هي مش بتعرف تتكلم فرنساوي.","choices":[{"text":"can't","verdict":"good","note":"can't لكل الضمائر."},{"text":"doesn't can","verdict":"bad","note":"مفيش doesn't can."},{"text":"isn't can","verdict":"bad","note":"مفيش isn't can."}]},{"prompt":"___ you help me, please?","ar":"تقدر تساعدني، لو سمحت؟","choices":[{"text":"Can","verdict":"good","note":"Can you...? للطلب."},{"text":"Do","verdict":"bad","note":"Do you help me معناها حاجة تانية."},{"text":"Are","verdict":"bad","note":"Are you help غلط."}]},{"prompt":"He can ___ a car.","ar":"هو بيعرف يسوق عربية.","choices":[{"text":"drive","verdict":"good","note":"الفعل من غير to وبدون s."},{"text":"drives","verdict":"bad","note":"مفيش s بعد can."},{"text":"to drive","verdict":"bad","note":"مفيش to بعد can."}]},{"prompt":"___ I open the window?","ar":"أقدر أفتح الشباك؟","choices":[{"text":"Can","verdict":"good","note":"Can I...? للطلب المؤدب."},{"text":"Do","verdict":"bad","note":"Do I open معناها سؤال عن عادة."},{"text":"Am","verdict":"bad","note":"Am I open غلط."}]},{"prompt":"We ___ come today. We are very busy.","ar":"مش نقدر نيجي النهاردة. إحنا مشغولين جداً.","choices":[{"text":"can't","verdict":"good","note":"can't + الفعل."},{"text":"don't can","verdict":"bad","note":"مفيش don't can."},{"text":"aren't","verdict":"bad","note":"aren't come غلط."}]}]},"listening":{"titleAr":"مقابلة شغل","lines":[{"who":"Manager","en":"Can you use a computer?","ar":"تقدر تستخدم كمبيوتر؟"},{"who":"Ahmed","en":"Yes, I can. I can use Word and Excel.","ar":"أيوه. أعرف أستخدم وورد وإكسيل."},{"who":"Manager","en":"Can you speak English?","ar":"تقدر تتكلم إنجليزي؟"},{"who":"Ahmed","en":"I can speak a little. I am studying every day.","ar":"أعرف أتكلم شوية. بدرس كل يوم."},{"who":"Manager","en":"Good. Can you start on Sunday?","ar":"حلو. تقدر تبدأ يوم الأحد؟"},{"who":"Ahmed","en":"Yes, I can. But I can't work on Friday.","ar":"أيوه. بس مش أقدر أشتغل يوم الجمعة."},{"who":"Manager","en":"That is fine. See you on Sunday.","ar":"ده تمام. أشوفك الأحد."}],"questions":[{"q":"Can Ahmed use a computer?","ar":"أحمد يعرف يستخدم كمبيوتر؟","choices":[{"text":"Yes, he can","verdict":"good","note":"Yes, I can."},{"text":"No, he can't","verdict":"bad","note":"قال أيوه."},{"text":"Only Excel","verdict":"bad","note":"قال Word و Excel."}]},{"q":"When can he start?","ar":"يبدأ إمتى؟","choices":[{"text":"On Sunday","verdict":"good","note":"Yes, I can, وSee you on Sunday."},{"text":"On Friday","verdict":"bad","note":"قال مش يقدر يشتغل الجمعة."},{"text":"Tomorrow","verdict":"bad","note":"مش مذكور."}]},{"q":"What can't he do?","ar":"إيه اللي مش يقدر يعمله؟","choices":[{"text":"Work on Friday","verdict":"good","note":"I can't work on Friday."},{"text":"Speak English","verdict":"bad","note":"يتكلم شوية."},{"text":"Use Excel","verdict":"bad","note":"قال إنه يعرف."}]}]},"reading":{"titleAr":"أخويا الصغير","lines":["My brother Youssef is eight years old.","He can run very fast and he can swim, but he cannot ride a bike.","He can read Arabic well, and he can write his name in English.","He can't cook, but he can make tea for our mother.","He says, \"I can do everything when I am big.\""],"linesAr":["أخويا يوسف عنده تمن سنين.","بيعرف يجري بسرعة جداً وبيعرف يعوم، بس مش بيعرف يركب عجلة.","بيعرف يقرا عربي كويس، وبيعرف يكتب اسمه بالإنجليزي.","مش بيعرف يطبخ، بس بيعرف يعمل شاي لأمنا.","بيقول: «أنا هقدر أعمل كل حاجة لما أكبر»."],"glossary":[{"word":"run","ar":"يجري"},{"word":"ride a bike","ar":"يركب عجلة"},{"word":"well","ar":"كويس"},{"word":"everything","ar":"كل حاجة"},{"word":"big","ar":"كبير"}],"questions":[{"q":"What can Youssef do?","ar":"يوسف بيعرف يعمل إيه؟","choices":[{"text":"Run and swim","verdict":"good","note":"he can run very fast and he can swim."},{"text":"Ride a bike","verdict":"bad","note":"قال cannot ride a bike."},{"text":"Cook","verdict":"bad","note":"He can't cook."}]},{"q":"What can't he do?","ar":"إيه اللي مش بيعرفه؟","choices":[{"text":"Ride a bike and cook","verdict":"good","note":"الاتنين مذكورين بالنفي."},{"text":"Write his name","verdict":"bad","note":"بيعرف يكتبه بالإنجليزي."},{"text":"Make tea","verdict":"bad","note":"بيعرف يعمل شاي."}]},{"q":"How old is he?","ar":"عنده كام سنة؟","choices":[{"text":"Eight","verdict":"good","note":"eight years old."},{"text":"Ten","verdict":"bad","note":"عشرة مش هنا."},{"text":"Six","verdict":"bad","note":"ستة مش هنا."}]}]},"shadowing":{"sentences":[{"en":"I can speak a little English.","ar":"أعرف أتكلم إنجليزي شوية."},{"en":"He can't drive a car.","ar":"هو مش بيعرف يسوق عربية."},{"en":"Can you help me, please?","ar":"تقدر تساعدني، لو سمحت؟"},{"en":"Can I ask a question?","ar":"أقدر أسأل سؤال؟"},{"en":"I can't work on Friday.","ar":"مش أقدر أشتغل يوم الجمعة."}]},"chat":{"sceneAr":"موقف: مقابلة شغل بسيطة.","sceneEn":"A simple job interview","turns":[{"agent":"Good morning. Can you tell me about yourself?","agentAr":"صباح الخير. تقدر تحكيلي عن نفسك؟","options":[{"text":"Yes. I am Ahmed, and I am a radiology student.","verdict":"good","note":"بداية واضحة ومباشرة."},{"text":"I am Ahmed, radiology student, from Tanta, twenty years, thank you.","verdict":"ok","note":"مفهوم، بس طويل ومش مرتب."},{"text":"Yes, I can tell you.","verdict":"bad","note":"مردتش فعلاً على السؤال."}],"accepts":["i am ahmed and i am a radiology student","i am ahmed","my name is ahmed"],"model":"Yes. I am Ahmed, and I am a radiology student.","modelAr":"أيوه. أنا أحمد، وطالب أشعة."},{"agent":"Can you work at night?","agentAr":"تقدر تشتغل بالليل؟","options":[{"text":"No, I can't. I study in the morning.","verdict":"good","note":"رد صادق + سبب."},{"text":"No, I don't can.","verdict":"bad","note":"الصح can't."},{"text":"Yes, I can work at night.","verdict":"ok","note":"صح لو ده حقيقي."}],"accepts":["no i cannot","no i can't","no i can not i study in the morning","yes i can"],"model":"No, I can't. I study in the morning.","modelAr":"لا، مش أقدر. بدرس الصبح."},{"agent":"Can you start tomorrow?","agentAr":"تقدر تبدأ بكرة؟","options":[{"text":"Yes, I can. What time?","verdict":"good","note":"موافقة + سؤال عن الميعاد."},{"text":"Yes, I can start tomorrow at eight.","verdict":"good","note":"رد كامل."},{"text":"Yes, I start can.","verdict":"bad","note":"ترتيب الكلام غلط."}],"accepts":["yes i can","yes i can what time","yes i can start tomorrow at eight"],"model":"Yes, I can. What time?","modelAr":"أيوه. الساعة كام؟"},{"agent":"Great. Thank you for coming.","agentAr":"عظيم. شكراً لمجيئك.","options":[{"text":"Thank you. Have a good day.","verdict":"good","note":"ختام مؤدب."},{"text":"Thanks. Goodbye.","verdict":"good","note":"مقبول ومفهوم."},{"text":"OK, bye bye.","verdict":"ok","note":"مقبول بس أقل رسمية في مقابلة."}],"accepts":["thank you have a good day","thanks goodbye","thank you"],"model":"Thank you. Have a good day.","modelAr":"شكراً. يوم سعيد."}]}}]</script>
+<script>
+(function () {
+    'use strict';
+
+    var SESSIONS = JSON.parse(document.getElementById('content').textContent);
+    var STEPS = [
+        { key: 'grammar', ar: 'جرامر', minutes: 8 },
+        { key: 'listening', ar: 'استماع', minutes: 6 },
+        { key: 'reading', ar: 'قراءة', minutes: 6 },
+        { key: 'shadowing', ar: 'شادوينج', minutes: 4 },
+        { key: 'chat', ar: 'شات تمرين', minutes: 6 }
+    ];
+    var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+    var LATIN = /[A-Za-z][A-Za-z0-9'\u2019\-]*(?:[ \/][A-Za-z][A-Za-z0-9'\u2019\-]*)*/g;
+
+    function ar(value) {
+        return String(value).replace(/[0-9]/g, function (d) { return AR_DIGITS[Number(d)]; });
+    }
+    function esc(value) {
+        return String(value).replace(/[&<>"]/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+        });
+    }
+    function mix(text) {
+        return esc(text).replace(LATIN, function (run) { return '<bdi>' + run + '</bdi>'; });
+    }
+    function en(text) {
+        return '<span class="en" dir="ltr" lang="en">' + esc(text) + '</span>';
+    }
+    function normalise(text) {
+        return String(text).toLowerCase().replace(/[^a-z' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    var STORE = 'english.daily.v1';
+    function todayKey() {
+        var d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function yesterdayKey() {
+        var d = new Date();
+        d.setDate(d.getDate() - 1);
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function loadProgress() {
+        try {
+            var raw = localStorage.getItem(STORE);
+            if (raw) {
+                var parsed = JSON.parse(raw);
+                if (parsed && Array.isArray(parsed.done)) {
+                    return { done: parsed.done, streak: parsed.streak || 0, lastDay: parsed.lastDay || null };
+                }
+            }
+        } catch (e) { /* private mode */ }
+        return { done: [], streak: 0, lastDay: null };
+    }
+    function saveProgress() {
+        try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch (e) { /* ignore */ }
+    }
+
+    var progress = loadProgress();
+    var screen = 'home';
+    var sessionIndex = 0;
+    var stepIndex = 0;
+    var ui = {};
+
+    var synth = window.speechSynthesis;
+    var voices = [];
+    var speakingId = null;
+    var speechFailed = false;
+    var speechWatchdog = null;
+    var speechToken = 0;
+
+    function clearWatchdog() {
+        if (speechWatchdog) { clearTimeout(speechWatchdog); speechWatchdog = null; }
+    }
+    function markSpeechFailed() {
+        speakingId = null;
+        speechFailed = true;
+        paintSpeaking();
+        if (screen === 'session') render();
+    }
+
+    function loadVoices() {
+        if (!synth) return;
+        try {
+            var all = synth.getVoices() || [];
+            voices = all.filter(function (v) { return /^en/i.test(v.lang); });
+        } catch (e) { voices = []; }
+        paintSpeaking();
+    }
+    if (synth) {
+        loadVoices();
+        if (synth.addEventListener) synth.addEventListener('voiceschanged', loadVoices);
+        setTimeout(loadVoices, 1400);
+    }
+    function audioReady() {
+        return !!synth && voices.length > 0;
+    }
+    function speak(id, text, rate) {
+        if (!synth) return;
+        speechToken++;
+        var token = speechToken;
+        var started = false;
+        try {
+            clearWatchdog();
+            synth.cancel();
+            var utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = rate || 0.95;
+            var voice = null;
+            for (var i = 0; i < voices.length; i++) { if (/en[-_]us/i.test(voices[i].lang)) { voice = voices[i]; break; } }
+            if (!voice) voice = voices[0];
+            if (voice) utterance.voice = voice;
+            utterance.onstart = function () {
+                if (token !== speechToken) return;
+                started = true;
+                clearWatchdog();
+            };
+            utterance.onend = function () {
+                if (token !== speechToken) return;
+                started = true;
+                clearWatchdog();
+                speakingId = null;
+                paintSpeaking();
+            };
+            utterance.onerror = function () {
+                if (token !== speechToken) return;
+                clearWatchdog();
+                markSpeechFailed();
+            };
+            speakingId = id;
+            synth.speak(utterance);
+            paintSpeaking();
+            speechWatchdog = setTimeout(function () {
+                speechWatchdog = null;
+                if (token !== speechToken || started) return;
+                markSpeechFailed();
+            }, 1500);
+        } catch (e) {
+            clearWatchdog();
+            markSpeechFailed();
+        }
+    }
+    function paintSpeaking() {
+        var nodes = document.querySelectorAll('[data-play]');
+        for (var i = 0; i < nodes.length; i++) {
+            nodes[i].classList.toggle('is-playing', nodes[i].getAttribute('data-play') === speakingId);
+        }
+    }
+
+    function audioNote() {
+        if (!audioReady()) return 'الصوت مش شغال على المتصفح ده. النص مكتوب تحت، اقراه بصوت عالي وإنت بتحل.';
+        if (speechFailed) return 'الصوت مش طالع. لو النت مقفول، الصوت الإنجليزي على الموبايل محتاج ينزل مرة واحدة من إعدادات الموبايل، وبعدها بيشتغل من غير نت. النص مكتوب تحت.';
+        return '';
+    }
+
+    function playButton(id, text, rate, label) {
+        return '<button class="play" data-act="speak" data-play="' + esc(id) + '" data-text="' + esc(text) + '" data-rate="' + rate + '">▶ ' + esc(label || 'اسمع') + '</button>';
+    }
+
+    function questionBlock(group, index, prompt, hint, choices) {
+        var key = group + index;
+        var picked = ui.picked && ui.picked[key] !== undefined ? ui.picked[key] : null;
+        var html = '<div class="q"><div class="qhead"><span class="qnum">' + ar(index + 1) + '</span><span class="qtext">' + en(prompt) + '</span></div>';
+        if (hint) html += '<p class="qar">' + esc(hint) + '</p>';
+        html += '<div class="choices">';
+        for (var i = 0; i < choices.length; i++) {
+            var cls = '';
+            if (picked !== null) cls = i === picked ? ' is-' + choices[i].verdict : ' is-dim';
+            html += '<button class="choice' + cls + '"' + (picked !== null ? ' disabled' : '') +
+                ' data-act="answer" data-g="' + group + '" data-q="' + index + '" data-i="' + i + '">' + en(choices[i].text) + '</button>';
+        }
+        html += '</div>';
+        if (picked !== null) {
+            var chosen = choices[picked];
+            var best = null;
+            for (var j = 0; j < choices.length; j++) { if (choices[j].verdict === 'good') { best = choices[j]; break; } }
+            html += '<div class="fb is-' + chosen.verdict + '"><strong>' +
+                (chosen.verdict === 'good' ? 'صح' : chosen.verdict === 'ok' ? 'مقبول' : 'مش الصح') +
+                '</strong><p>' + mix(chosen.note) + '</p>' +
+                (chosen.verdict !== 'good' && best ? '<p class="fix">الصح: ' + en(best.text) + '</p>' : '') +
+                '</div>';
+        }
+        return html + '</div>';
+    }
+
+    function grammarHTML(session) {
+        var g = session.grammar;
+        var html = '<div class="kicker small">جرامر · ' + esc(g.ruleAr) + '</div><h2>' + esc(g.ruleAr) + '</h2>';
+        html += '<p class="rule">' + en(g.rule) + '</p>';
+        g.explain.forEach(function (line) { html += '<p class="body">' + mix(line) + '</p>'; });
+        if (g.table) {
+            html += '<table class="tbl"><thead><tr>';
+            g.table.head.forEach(function (cell) { html += '<th>' + esc(cell) + '</th>'; });
+            html += '</tr></thead><tbody>';
+            g.table.rows.forEach(function (row) {
+                html += '<tr>';
+                row.forEach(function (cell) { html += '<td>' + en(cell) + '</td>'; });
+                html += '</tr>';
+            });
+            html += '</tbody></table>';
+        }
+        html += '<h3>أمثلة</h3><ul class="examples">';
+        g.examples.forEach(function (example, i) {
+            html += '<li><div class="row"><span class="en" dir="ltr" lang="en">' + esc(example.en) + '</span>' +
+                playButton('ex' + i, example.en, 0.95, 'اسمع') + '</div><p class="ar">' + esc(example.ar) + '</p></li>';
+        });
+        html += '</ul>';
+        if (g.tip) html += '<div class="tip"><strong>خد بالك</strong><p>' + mix(g.tip) + '</p></div>';
+        html += '<h3>تمارين (' + ar(g.drills.length) + ')</h3>';
+        g.drills.forEach(function (drill, i) {
+            html += questionBlock('g', i, drill.prompt, drill.ar, drill.choices);
+        });
+        var answered = ui.picked ? Object.keys(ui.picked).length : 0;
+        var right = 0;
+        if (ui.picked) {
+            Object.keys(ui.picked).forEach(function (key) {
+                if (g.drills[Number(key.slice(1))] && g.drills[Number(key.slice(1))].choices[ui.picked[key]].verdict === 'good') right++;
+            });
+        }
+        html += '<p class="score">جاوبت ' + ar(answered) + ' من ' + ar(g.drills.length) + ' · صح ' + ar(right) + '</p>';
+        return html + '<button class="btn btn-primary btn-wide" data-act="finish">خلصت الجرامر</button>';
+    }
+
+    function listeningHTML(session) {
+        var l = session.listening;
+        var showText = ui.showText || !audioReady() || speechFailed;
+        var html = '<div class="kicker small">استماع</div><h2>' + esc(l.titleAr) + '</h2>';
+        html += '<p class="body">اسمع مرة كاملة من غير ما تقرا، بعدين اسمع تاني وجاوب. لو مش فاهم حاجة، شوف النص.</p>';
+        if (audioNote()) html += '<div class="note">' + audioNote() + '</div>';
+        var all = l.lines.map(function (x) { return x.en; }).join(' ');
+        html += '<div class="playrow">' + playButton('all-normal', all, 0.95, 'اسمع عادي') + playButton('all-slow', all, 0.7, 'اسمع بطيء') + '</div>';
+        html += '<div class="lines">';
+        l.lines.forEach(function (line, i) {
+            html += '<div class="line"><div class="row"><span class="who">' + esc(line.who) + '</span>' + playButton('ln' + i, line.en, 0.9, 'اسمع') + '</div>';
+            if (showText) {
+                html += '<p class="en" dir="ltr" lang="en">' + esc(line.en) + '</p><p class="ar">' + esc(line.ar) + '</p>';
+            } else {
+                html += '<p class="hidden">•••</p>';
+            }
+            html += '</div>';
+        });
+        html += '</div>';
+        html += '<button class="linkish" data-act="toggle-text">' + (showText ? 'خبي النص' : 'شوف النص') + '</button>';
+        html += '<h3>أسئلة</h3>';
+        l.questions.forEach(function (q, i) { html += questionBlock('l', i, q.q, q.ar, q.choices); });
+        return html + '<button class="btn btn-primary btn-wide" data-act="finish">خلصت الاستماع</button>';
+    }
+
+    function readingHTML(session) {
+        var r = session.reading;
+        var html = '<div class="kicker small">قراءة</div><h2>' + esc(r.titleAr) + '</h2>';
+        html += '<p class="body">اقرا النص مرة، وبص على الكلمات الصعبة. بعدين جاوب من غير ما تبص.</p>';
+        r.lines.forEach(function (line, i) {
+            html += '<div class="textline"><p class="en" dir="ltr" lang="en">' + esc(line) + '</p>' +
+                playButton('rd' + i, line, 0.92, 'اسمع') +
+                (ui.showAr ? '<p class="ar">' + esc(r.linesAr[i]) + '</p>' : '') + '</div>';
+        });
+        html += '<button class="linkish" data-act="toggle-ar">' + (ui.showAr ? 'خبي الترجمة' : 'شوف الترجمة') + '</button>';
+        html += '<h3>كلمات جديدة</h3><div class="chips">';
+        r.glossary.forEach(function (item) {
+            html += '<span class="chip">' + en(item.word) + '<em>' + esc(item.ar) + '</em></span>';
+        });
+        html += '</div><h3>أسئلة</h3>';
+        r.questions.forEach(function (q, i) { html += questionBlock('r', i, q.q, q.ar, q.choices); });
+        return html + '<button class="btn btn-primary btn-wide" data-act="finish">خلصت القراءة</button>';
+    }
+
+    function shadowingHTML(session) {
+        var s = session.shadowing;
+        var html = '<div class="kicker small">شادوينج</div><h2>اسمع وكرر ورا الصوت</h2>';
+        html += '<p class="body">اسمع الجملة، بعدين قولها بصوت عالي وإنت بتبص على النص. كررها تلات مرات، وبعدين علّم إنك خلصت.</p>';
+        if (audioNote()) html += '<div class="note">' + audioNote() + '</div>';
+        var ticks = ui.ticks || {};
+        html += '<div class="shadow">';
+        s.sentences.forEach(function (sentence, i) {
+            var on = !!ticks[i];
+            html += '<div class="sitem' + (on ? ' is-done' : '') + '"><span class="snum">' + ar(i + 1) + '</span><div class="sbody">' +
+                '<p class="en" dir="ltr" lang="en">' + esc(sentence.en) + '</p><p class="ar">' + esc(sentence.ar) + '</p>' +
+                '<div class="playrow">' + playButton('sh' + i, sentence.en, 0.95, 'عادي') + playButton('shs' + i, sentence.en, 0.65, 'بطيء') +
+                '<button class="tick' + (on ? ' is-on' : '') + '" data-act="tick" data-i="' + i + '">' + (on ? 'كررتها ✓' : 'كررتها') + '</button>' +
+                '</div></div></div>';
+        });
+        html += '</div>';
+        var count = Object.keys(ticks).length;
+        html += '<p class="score">كررت ' + ar(count) + ' من ' + ar(s.sentences.length) + '</p>';
+        return html + '<button class="btn btn-primary btn-wide" data-act="finish">خلصت الشادوينج</button>';
+    }
+
+    function chatHTML(session) {
+        var chat = session.chat;
+        var turn = ui.turn || 0;
+        if (ui.chatDone) {
+            return '<div class="kicker small">شات تمرين</div><h2>خلصت المواقف</h2>' +
+                '<p class="body">الموقف ده هيتكرر عليك في الحياة. لو عايز تعيده، اضغط «أعد الموقف» أو كمّل الجلسة.</p>' +
+                '<button class="btn btn-secondary" data-act="chat-restart">أعد الموقف</button>' +
+                '<button class="btn btn-primary btn-wide" data-act="finish">خلصت الشات</button>';
+        }
+        var current = chat.turns[turn];
+        var picked = ui.pick === undefined ? null : ui.pick;
+        var typed = ui.typedResult || null;
+        var answered = picked !== null || typed !== null;
+        var html = '<div class="kicker small">شات تمرين · ' + ar(turn + 1) + ' من ' + ar(chat.turns.length) + '</div>';
+        html += '<h2>' + esc(chat.sceneAr) + '</h2>';
+        html += '<p class="body">الطرف التاني بيسأل بالإنجليزي. اختار الرد الصح، أو اكتب ردك بإيدك. مفيش ذكاء اصطناعي هنا، ده تمرين بمواقف جاهزة.</p>';
+        html += '<div class="bubble"><p class="en" dir="ltr" lang="en">' + esc(current.agent) + '</p><p class="ar">' + esc(current.agentAr) + '</p>' +
+            playButton('ch' + turn, current.agent, 0.92, 'اسمع') + '</div>';
+        html += '<div class="choices">';
+        current.options.forEach(function (option, i) {
+            var cls = picked === null ? '' : (i === picked ? ' is-' + option.verdict : ' is-dim');
+            html += '<button class="choice' + cls + '"' + (answered ? ' disabled' : '') +
+                ' data-act="chat-pick" data-i="' + i + '">' + en(option.text) + '</button>';
+        });
+        html += '</div>';
+        if (!answered) {
+            html += '<button class="linkish" data-act="chat-typing">' + (ui.typing ? 'سيب الكتابة' : 'أو اكتب ردك بنفسك') + '</button>';
+        }
+        if (ui.typing && !answered) {
+            html += '<form class="type" data-act="typed"><input id="typed" dir="ltr" lang="en" autocomplete="off" ' +
+                'placeholder="Type your answer in English" value="' + esc(ui.typed || '') + '">' +
+                '<button class="btn btn-secondary" type="submit">ابعت</button></form>';
+        }
+        if (picked !== null) {
+            var chosen = current.options[picked];
+            html += '<div class="fb is-' + chosen.verdict + '"><strong>' +
+                (chosen.verdict === 'good' ? 'رد ممتاز' : chosen.verdict === 'ok' ? 'مقبول' : 'مش أحسن رد') +
+                '</strong><p>' + mix(chosen.note) + '</p></div>';
+        }
+        if (typed) {
+            html += '<div class="fb is-' + (typed === 'good' ? 'good' : 'ok') + '"><strong>' +
+                (typed === 'good' ? 'ردك صح' : 'قريب، بس مش زي الرد الجاهز') + '</strong>' +
+                '<p>الرد الأحسن: ' + en(current.model) + '</p><p>' + esc(current.modelAr) + '</p></div>';
+        }
+        if (answered) {
+            html += '<button class="btn btn-primary btn-wide" data-act="chat-next">' +
+                (turn + 1 >= chat.turns.length ? 'خلصت المواقف' : 'كمّل') + '</button>';
+        }
+        return html;
+    }
+
+    function homeHTML() {
+        var doneSet = {};
+        progress.done.forEach(function (n) { doneSet[n] = true; });
+        var next = null;
+        for (var i = 0; i < SESSIONS.length; i++) { if (!doneSet[SESSIONS[i].n]) { next = SESSIONS[i]; break; } }
+        if (!next) next = SESSIONS[0];
+        var doneToday = progress.lastDay === todayKey();
+        var html = '<h1>إنجليزي كل يوم</h1>';
+        html += '<p class="fact">جلسة ' + ar(next.n) + ' النهاردة</p>';
+        html += '<p class="intro">جلسة واحدة كل يوم، ٣٠ دقيقة: جرامر، استماع، قراءة، شادوينج، وشات تمرين. كله مستوى A1 وشرح عربي.</p>';
+        html += '<h2>النهاردة</h2><dl class="facts">';
+        html += '<div><dt>الجلسة</dt><dd>جلسة ' + ar(next.n) + ' · ' + esc(next.titleAr) + '</dd></div>';
+        html += '<div><dt>التركيز</dt><dd>' + esc(next.focusAr) + '</dd></div>';
+        html += '<div><dt>أيام ورا بعض</dt><dd>' + (progress.streak ? ar(progress.streak) : 'لسه') + '</dd></div>';
+        html += '<div><dt>جلسات خلصتها</dt><dd>' + ar(progress.done.length) + ' من ' + ar(SESSIONS.length) + '</dd></div>';
+        html += '</dl>';
+        html += '<button class="btn btn-primary btn-wide" data-act="start" data-n="' + next.n + '">' +
+            (doneToday ? 'جلسة زيادة' : 'ابدأ جلسة النهاردة') + '</button>';
+        html += '<h2>خطة الجلسة</h2><div class="steps"><ol>';
+        STEPS.forEach(function (step) {
+            html += '<li><strong>' + esc(step.ar) + '</strong> · ' + en(step.key) + ' · دقايق تقريبية: ' + ar(step.minutes) + '</li>';
+        });
+        html += '</ol></div>';
+        html += '<h2>كل الجلسات</h2><div class="sessions">';
+        SESSIONS.forEach(function (session) {
+            var isDone = !!doneSet[session.n];
+            html += '<button class="sess' + (isDone ? ' is-done' : '') + '" data-act="start" data-n="' + session.n + '">' +
+                '<span class="n">' + ar(session.n) + '</span>' +
+                '<span class="body2"><span class="t">' + esc(session.titleAr) + '</span><span class="m">' + en(session.title) + '</span></span>' +
+                '<span class="state">' + (isDone ? 'تم' : 'لسه') + '</span></button>';
+        });
+        html += '</div>';
+        html += '<h2>قبل ما تبدأ</h2>';
+        html += '<div class="note">الصوت بيطلع من موبايلك، مش من النت. زرار «اسمع» بينطق الجملة بصوت إنجليزي.</div>';
+        html += '<p class="body">التطبيق شغال من غير إنترنت بعد أول فتحة، وتقدّمك محفوظ على الموبايل. الجلسة الواحدة ٣٠ دقيقة، فخد وقتك.</p>';
+        html += '<footer>محتوى A1 لجلسة ٣٠ دقيقة · ' + ar(SESSIONS.length) + ' جلسات</footer>';
+        return html;
+    }
+
+    function doneHTML() {
+        var session = SESSIONS[sessionIndex];
+        var html = '<h1>خلصت جلسة النهاردة</h1>';
+        html += '<p class="fact">' + (progress.streak > 1 ? ar(progress.streak) + ' أيام ورا بعض' : 'أول يوم') + '</p>';
+        html += '<p class="intro">خلّصت الجلسة ' + ar(session.n) + '. الجلسة الجديدة بكرة، ونفس الوقت.</p>';
+        html += '<h2>اللي اتعلمته النهاردة</h2><dl class="facts">';
+        html += '<div><dt>القاعدة</dt><dd>' + esc(session.grammar.ruleAr) + '</dd></div>';
+        html += '<div><dt>كلمات جديدة</dt><dd>' + ar(session.reading.glossary.length) + '</dd></div>';
+        html += '<div><dt>جمل شادوينج</dt><dd>' + ar(session.shadowing.sentences.length) + '</dd></div>';
+        html += '<div><dt>مواقف شات</dt><dd>' + ar(session.chat.turns.length) + '</dd></div>';
+        html += '</dl><h2>كلمات النهاردة</h2><div class="chips">';
+        session.reading.glossary.forEach(function (item) {
+            html += '<span class="chip">' + en(item.word) + '<em>' + esc(item.ar) + '</em></span>';
+        });
+        html += '</div><button class="btn btn-primary btn-wide" data-act="home">ارجع للبداية</button>';
+        html += '<footer>تقدّمك محفوظ على الموبايل.</footer>';
+        return html;
+    }
+
+    function sessionHTML() {
+        var session = SESSIONS[sessionIndex];
+        var step = STEPS[stepIndex];
+        var html = '<div class="topbar"><button class="linkish" data-act="home">رجوع</button>' +
+            '<span>جلسة ' + ar(session.n) + ' · ' + esc(step.ar) + ' (' + ar(stepIndex + 1) + ' من ' + ar(STEPS.length) + ')</span></div>';
+        html += '<div class="bar"><span style="width:' + Math.round((stepIndex / STEPS.length) * 100) + '%"></span></div>';
+        if (step.key === 'grammar') html += grammarHTML(session);
+        else if (step.key === 'listening') html += listeningHTML(session);
+        else if (step.key === 'reading') html += readingHTML(session);
+        else if (step.key === 'shadowing') html += shadowingHTML(session);
+        else html += chatHTML(session);
+        html += '<footer>الجلسة ' + ar(session.n) + ' من ' + ar(SESSIONS.length) + ' · ' + esc(session.titleAr) + '</footer>';
+        return html;
+    }
+
+    function render() {
+        var host = document.getElementById('app');
+        var body = screen === 'home' ? homeHTML() : screen === 'done' ? doneHTML() : sessionHTML();
+        host.innerHTML = '<div class="card">' + body + '</div>';
+        paintSpeaking();
+    }
+    function goTop() {
+        try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
+    }
+
+    function startSession(n) {
+        for (var i = 0; i < SESSIONS.length; i++) { if (SESSIONS[i].n === n) { sessionIndex = i; break; } }
+        stepIndex = 0;
+        ui = {};
+        screen = 'session';
+        render();
+        goTop();
+    }
+
+    function finishStage() {
+        if (stepIndex + 1 >= STEPS.length) {
+            if (progress.done.indexOf(SESSIONS[sessionIndex].n) === -1) {
+                progress.done = progress.done.concat([SESSIONS[sessionIndex].n]);
+            }
+            var today = todayKey();
+            if (progress.lastDay === today) {
+                /* keep streak */
+            } else if (progress.lastDay === yesterdayKey()) {
+                progress.streak = (progress.streak || 0) + 1;
+            } else {
+                progress.streak = 1;
+            }
+            progress.lastDay = today;
+            saveProgress();
+            screen = 'done';
+            render();
+            goTop();
+            return;
+        }
+        stepIndex++;
+        ui = {};
+        render();
+        goTop();
+    }
+
+    document.addEventListener('click', function (event) {
+        var el = event.target.closest('[data-act]');
+        if (!el) return;
+        var act = el.getAttribute('data-act');
+        if (act === 'start') {
+            startSession(Number(el.getAttribute('data-n')));
+        } else if (act === 'home') {
+            screen = 'home';
+            render();
+            goTop();
+        } else if (act === 'speak') {
+            speak(el.getAttribute('data-play'), el.getAttribute('data-text'), Number(el.getAttribute('data-rate')));
+        } else if (act === 'answer') {
+            ui.picked = ui.picked || {};
+            ui.picked[el.getAttribute('data-g') + el.getAttribute('data-q')] = Number(el.getAttribute('data-i'));
+            render();
+        } else if (act === 'toggle-text') {
+            ui.showText = !ui.showText;
+            render();
+        } else if (act === 'toggle-ar') {
+            ui.showAr = !ui.showAr;
+            render();
+        } else if (act === 'tick') {
+            ui.ticks = ui.ticks || {};
+            var index = Number(el.getAttribute('data-i'));
+            if (ui.ticks[index]) delete ui.ticks[index]; else ui.ticks[index] = true;
+            render();
+        } else if (act === 'finish') {
+            finishStage();
+        } else if (act === 'chat-pick') {
+            ui.pick = Number(el.getAttribute('data-i'));
+            ui.typedResult = null;
+            render();
+        } else if (act === 'chat-typing') {
+            ui.typing = !ui.typing;
+            render();
+            if (ui.typing) {
+                var field = document.getElementById('typed');
+                if (field) field.focus();
+            }
+        } else if (act === 'chat-next') {
+            var session = SESSIONS[sessionIndex];
+            if ((ui.turn || 0) + 1 >= session.chat.turns.length) {
+                ui.chatDone = true;
+            } else {
+                ui.turn = (ui.turn || 0) + 1;
+            }
+            ui.pick = null;
+            ui.typedResult = null;
+            ui.typing = false;
+            ui.typed = '';
+            render();
+            goTop();
+        } else if (act === 'chat-restart') {
+            ui.turn = 0;
+            ui.chatDone = false;
+            ui.pick = null;
+            ui.typedResult = null;
+            ui.typing = false;
+            ui.typed = '';
+            render();
+        }
+    });
+
+    document.addEventListener('submit', function (event) {
+        var form = event.target.closest('form[data-act="typed"]');
+        if (!form) return;
+        event.preventDefault();
+        var session = SESSIONS[sessionIndex];
+        var turn = session.chat.turns[ui.turn || 0];
+        var field = document.getElementById('typed');
+        var value = normalise(field ? field.value : '');
+        var ok = false;
+        turn.accepts.forEach(function (accept) {
+            var a = normalise(accept);
+            if (value === a || value.indexOf(a) === 0 || value.indexOf(a) > -1) ok = true;
+        });
+        ui.typedResult = ok ? 'good' : 'close';
+        ui.pick = null;
+        render();
+    });
+
+    document.addEventListener('input', function (event) {
+        if (event.target && event.target.id === 'typed') ui.typed = event.target.value;
+    });
+
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+            navigator.serviceWorker.register('./sw.js').catch(function () { /* offline unavailable */ });
+        });
+    }
+
+    render();
+})();
+
+</script>
+</body>
+</html>
