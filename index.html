@@ -216,99 +216,90 @@ footer { margin-top: 26px; font-size: 12px; color: var(--ink2); text-align: cent
     var stepIndex = 0;
     var ui = {};
 
-    var synth = window.speechSynthesis;
-    var voices = [];
-    var speakingId = null;
-    var speechFailed = false;
-    var speechWatchdog = null;
-    var speechToken = 0;
+    var audioEl = null;
+    var audioQueue = [];
+    var playingId = null;
+    var audioFailed = false;
 
-    function clearWatchdog() {
-        if (speechWatchdog) { clearTimeout(speechWatchdog); speechWatchdog = null; }
-    }
-    function markSpeechFailed() {
-        speakingId = null;
-        speechFailed = true;
+    function markAudioFailed() {
+        audioQueue = [];
+        playingId = null;
+        audioFailed = true;
         paintSpeaking();
         if (screen === 'session') render();
     }
 
-    function loadVoices() {
-        if (!synth) return;
-        try {
-            var all = synth.getVoices() || [];
-            voices = all.filter(function (v) { return /^en/i.test(v.lang); });
-        } catch (e) { voices = []; }
+    function clipUrl(id) {
+        return 'audio/' + id + 'a.mp3';
+    }
+
+    function audioElement() {
+        if (!audioEl) {
+            audioEl = document.createElement('audio');
+            audioEl.preload = 'auto';
+            audioEl.style.display = 'none';
+            if (document.body) document.body.appendChild(audioEl);
+            audioEl.addEventListener('ended', function () {
+                audioQueue.shift();
+                playNext();
+            });
+            audioEl.addEventListener('error', function () {
+                if (audioQueue.length) markAudioFailed();
+            });
+        }
+        return audioEl;
+    }
+
+    function playNext() {
+        if (!audioQueue.length) { playingId = null; paintSpeaking(); return; }
+        var item = audioQueue[0];
+        playingId = item.id;
         paintSpeaking();
-    }
-    if (synth) {
-        loadVoices();
-        if (synth.addEventListener) synth.addEventListener('voiceschanged', loadVoices);
-        setTimeout(loadVoices, 1400);
-    }
-    function audioReady() {
-        return !!synth && voices.length > 0;
-    }
-    function speak(id, text, rate) {
-        if (!synth) return;
-        speechToken++;
-        var token = speechToken;
-        var started = false;
-        try {
-            clearWatchdog();
-            synth.cancel();
-            var utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = 'en-US';
-            utterance.rate = rate || 0.95;
-            var voice = null;
-            for (var i = 0; i < voices.length; i++) { if (/en[-_]us/i.test(voices[i].lang)) { voice = voices[i]; break; } }
-            if (!voice) voice = voices[0];
-            if (voice) utterance.voice = voice;
-            utterance.onstart = function () {
-                if (token !== speechToken) return;
-                started = true;
-                clearWatchdog();
-            };
-            utterance.onend = function () {
-                if (token !== speechToken) return;
-                started = true;
-                clearWatchdog();
-                speakingId = null;
-                paintSpeaking();
-            };
-            utterance.onerror = function () {
-                if (token !== speechToken) return;
-                clearWatchdog();
-                markSpeechFailed();
-            };
-            speakingId = id;
-            synth.speak(utterance);
-            paintSpeaking();
-            speechWatchdog = setTimeout(function () {
-                speechWatchdog = null;
-                if (token !== speechToken || started) return;
-                markSpeechFailed();
-            }, 1500);
-        } catch (e) {
-            clearWatchdog();
-            markSpeechFailed();
+        var el = audioElement();
+        try { el.pause(); } catch (e) { /* ignore */ }
+        el.src = clipUrl(item.id);
+        try { el.defaultPlaybackRate = item.rate || 1; el.playbackRate = item.rate || 1; } catch (e) { /* ignore */ }
+        var attempt = el.play();
+        if (attempt && attempt.catch) {
+            attempt.catch(function () {
+                if (audioQueue.length && audioQueue[0].id === item.id) markAudioFailed();
+            });
         }
     }
+
+    function playClip(id, rate) {
+        audioQueue = [{ id: id, rate: rate }];
+        playNext();
+    }
+
+    function playSequence(ids, rate) {
+        audioQueue = ids.map(function (id) { return { id: id, rate: rate }; });
+        playNext();
+    }
+
+    function stopAudio() {
+        audioQueue = [];
+        playingId = null;
+        if (audioEl) { try { audioEl.pause(); } catch (e) { /* ignore */ } }
+        paintSpeaking();
+    }
+
     function paintSpeaking() {
         var nodes = document.querySelectorAll('[data-play]');
         for (var i = 0; i < nodes.length; i++) {
-            nodes[i].classList.toggle('is-playing', nodes[i].getAttribute('data-play') === speakingId);
+            nodes[i].classList.toggle('is-playing', nodes[i].getAttribute('data-play') === playingId);
         }
     }
 
     function audioNote() {
-        if (!audioReady()) return 'الصوت مش شغال على المتصفح ده. النص مكتوب تحت، اقراه بصوت عالي وإنت بتحل.';
-        if (speechFailed) return 'الصوت مش طالع. لو النت مقفول، الصوت الإنجليزي على الموبايل محتاج ينزل مرة واحدة من إعدادات الموبايل، وبعدها بيشتغل من غير نت. النص مكتوب تحت.';
+        if (audioFailed) return 'الصوت مش شغال هنا. النص مكتوب تحت، اقراه بصوت عالي وإنت بتحل.';
         return '';
     }
 
-    function playButton(id, text, rate, label) {
-        return '<button class="play" data-act="speak" data-play="' + esc(id) + '" data-text="' + esc(text) + '" data-rate="' + rate + '">▶ ' + esc(label || 'اسمع') + '</button>';
+    function playButton(id, rate, label, seq) {
+        return '<button class="play" data-act="speak" data-play="' + esc(id) + '"' +
+            (seq ? ' data-seq="' + esc(seq) + '"' : '') +
+            ' data-rate="' + rate + '">▶ ' + esc(label || 'اسمع') + '</button>';
     }
 
     function questionBlock(group, index, prompt, hint, choices) {
@@ -338,6 +329,7 @@ footer { margin-top: 26px; font-size: 12px; color: var(--ink2); text-align: cent
     }
 
     function grammarHTML(session) {
+        var p = 's' + session.n;
         var g = session.grammar;
         var html = '<div class="kicker small">جرامر · ' + esc(g.ruleAr) + '</div><h2>' + esc(g.ruleAr) + '</h2>';
         html += '<p class="rule">' + en(g.rule) + '</p>';
@@ -356,7 +348,7 @@ footer { margin-top: 26px; font-size: 12px; color: var(--ink2); text-align: cent
         html += '<h3>أمثلة</h3><ul class="examples">';
         g.examples.forEach(function (example, i) {
             html += '<li><div class="row"><span class="en" dir="ltr" lang="en">' + esc(example.en) + '</span>' +
-                playButton('ex' + i, example.en, 0.95, 'اسمع') + '</div><p class="ar">' + esc(example.ar) + '</p></li>';
+                playButton(p + 'ex' + i, 0.95, 'اسمع') + '</div><p class="ar">' + esc(example.ar) + '</p></li>';
         });
         html += '</ul>';
         if (g.tip) html += '<div class="tip"><strong>خد بالك</strong><p>' + mix(g.tip) + '</p></div>';
@@ -376,16 +368,17 @@ footer { margin-top: 26px; font-size: 12px; color: var(--ink2); text-align: cent
     }
 
     function listeningHTML(session) {
+        var p = 's' + session.n;
         var l = session.listening;
-        var showText = ui.showText || !audioReady() || speechFailed;
+        var showText = ui.showText || audioFailed;
         var html = '<div class="kicker small">استماع</div><h2>' + esc(l.titleAr) + '</h2>';
         html += '<p class="body">اسمع مرة كاملة من غير ما تقرا، بعدين اسمع تاني وجاوب. لو مش فاهم حاجة، شوف النص.</p>';
         if (audioNote()) html += '<div class="note">' + audioNote() + '</div>';
-        var all = l.lines.map(function (x) { return x.en; }).join(' ');
-        html += '<div class="playrow">' + playButton('all-normal', all, 0.95, 'اسمع عادي') + playButton('all-slow', all, 0.7, 'اسمع بطيء') + '</div>';
+        var seq = l.lines.map(function (x, i) { return p + 'ln' + i; }).join(',');
+        html += '<div class="playrow">' + playButton(p + 'allA', 0.95, 'اسمع عادي', seq) + playButton(p + 'allB', 0.7, 'اسمع بطيء', seq) + '</div>';
         html += '<div class="lines">';
         l.lines.forEach(function (line, i) {
-            html += '<div class="line"><div class="row"><span class="who">' + esc(line.who) + '</span>' + playButton('ln' + i, line.en, 0.9, 'اسمع') + '</div>';
+            html += '<div class="line"><div class="row"><span class="who">' + esc(line.who) + '</span>' + playButton(p + 'ln' + i, 0.9, 'اسمع') + '</div>';
             if (showText) {
                 html += '<p class="en" dir="ltr" lang="en">' + esc(line.en) + '</p><p class="ar">' + esc(line.ar) + '</p>';
             } else {
@@ -401,12 +394,13 @@ footer { margin-top: 26px; font-size: 12px; color: var(--ink2); text-align: cent
     }
 
     function readingHTML(session) {
+        var p = 's' + session.n;
         var r = session.reading;
         var html = '<div class="kicker small">قراءة</div><h2>' + esc(r.titleAr) + '</h2>';
         html += '<p class="body">اقرا النص مرة، وبص على الكلمات الصعبة. بعدين جاوب من غير ما تبص.</p>';
         r.lines.forEach(function (line, i) {
             html += '<div class="textline"><p class="en" dir="ltr" lang="en">' + esc(line) + '</p>' +
-                playButton('rd' + i, line, 0.92, 'اسمع') +
+                playButton(p + 'rd' + i, 0.92, 'اسمع') +
                 (ui.showAr ? '<p class="ar">' + esc(r.linesAr[i]) + '</p>' : '') + '</div>';
         });
         html += '<button class="linkish" data-act="toggle-ar">' + (ui.showAr ? 'خبي الترجمة' : 'شوف الترجمة') + '</button>';
@@ -420,6 +414,7 @@ footer { margin-top: 26px; font-size: 12px; color: var(--ink2); text-align: cent
     }
 
     function shadowingHTML(session) {
+        var p = 's' + session.n;
         var s = session.shadowing;
         var html = '<div class="kicker small">شادوينج</div><h2>اسمع وكرر ورا الصوت</h2>';
         html += '<p class="body">اسمع الجملة، بعدين قولها بصوت عالي وإنت بتبص على النص. كررها تلات مرات، وبعدين علّم إنك خلصت.</p>';
@@ -430,7 +425,7 @@ footer { margin-top: 26px; font-size: 12px; color: var(--ink2); text-align: cent
             var on = !!ticks[i];
             html += '<div class="sitem' + (on ? ' is-done' : '') + '"><span class="snum">' + ar(i + 1) + '</span><div class="sbody">' +
                 '<p class="en" dir="ltr" lang="en">' + esc(sentence.en) + '</p><p class="ar">' + esc(sentence.ar) + '</p>' +
-                '<div class="playrow">' + playButton('sh' + i, sentence.en, 0.95, 'عادي') + playButton('shs' + i, sentence.en, 0.65, 'بطيء') +
+                '<div class="playrow">' + playButton(p + 'sh' + i, 0.95, 'عادي') + playButton(p + 'sh' + i, 0.65, 'بطيء') +
                 '<button class="tick' + (on ? ' is-on' : '') + '" data-act="tick" data-i="' + i + '">' + (on ? 'كررتها ✓' : 'كررتها') + '</button>' +
                 '</div></div></div>';
         });
@@ -441,6 +436,7 @@ footer { margin-top: 26px; font-size: 12px; color: var(--ink2); text-align: cent
     }
 
     function chatHTML(session) {
+        var p = 's' + session.n;
         var chat = session.chat;
         var turn = ui.turn || 0;
         if (ui.chatDone) {
@@ -457,7 +453,7 @@ footer { margin-top: 26px; font-size: 12px; color: var(--ink2); text-align: cent
         html += '<h2>' + esc(chat.sceneAr) + '</h2>';
         html += '<p class="body">الطرف التاني بيسأل بالإنجليزي. اختار الرد الصح، أو اكتب ردك بإيدك. مفيش ذكاء اصطناعي هنا، ده تمرين بمواقف جاهزة.</p>';
         html += '<div class="bubble"><p class="en" dir="ltr" lang="en">' + esc(current.agent) + '</p><p class="ar">' + esc(current.agentAr) + '</p>' +
-            playButton('ch' + turn, current.agent, 0.92, 'اسمع') + '</div>';
+            playButton(p + 'ch' + turn, 0.92, 'اسمع') + '</div>';
         html += '<div class="choices">';
         current.options.forEach(function (option, i) {
             var cls = picked === null ? '' : (i === picked ? ' is-' + option.verdict : ' is-dim');
@@ -524,7 +520,7 @@ footer { margin-top: 26px; font-size: 12px; color: var(--ink2); text-align: cent
         });
         html += '</div>';
         html += '<h2>قبل ما تبدأ</h2>';
-        html += '<div class="note">الصوت بيطلع من موبايلك، مش من النت. زرار «اسمع» بينطق الجملة بصوت إنجليزي.</div>';
+        html += '<div class="note">الصوت جوه التطبيق نفسه، مش محتاج حاجة من الموبايل. زرار «اسمع» بيشغّل الجملة بصوت إنجليزي.</div>';
         html += '<p class="body">التطبيق شغال من غير إنترنت بعد أول فتحة، وتقدّمك محفوظ على الموبايل. الجلسة الواحدة ٣٠ دقيقة، فخد وقتك.</p>';
         html += '<footer>محتوى A1 لجلسة ٣٠ دقيقة · ' + ar(SESSIONS.length) + ' جلسات</footer>';
         return html;
@@ -620,7 +616,9 @@ footer { margin-top: 26px; font-size: 12px; color: var(--ink2); text-align: cent
             render();
             goTop();
         } else if (act === 'speak') {
-            speak(el.getAttribute('data-play'), el.getAttribute('data-text'), Number(el.getAttribute('data-rate')));
+            var seqAttr = el.getAttribute('data-seq');
+            if (seqAttr) playSequence(seqAttr.split(','), Number(el.getAttribute('data-rate')));
+            else playClip(el.getAttribute('data-play'), Number(el.getAttribute('data-rate')));
         } else if (act === 'answer') {
             ui.picked = ui.picked || {};
             ui.picked[el.getAttribute('data-g') + el.getAttribute('data-q')] = Number(el.getAttribute('data-i'));
